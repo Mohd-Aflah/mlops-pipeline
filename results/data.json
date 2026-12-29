@@ -47,7 +47,7 @@
     {
       "name": "Humidity sensor working",
       "passed": false,
-      "found": "22 hours of zero, set to missing",
+      "found": "22 hours of zero humidity, set to missing",
       "warning": true
     }
   ]

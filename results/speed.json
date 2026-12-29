@@ -1,21 +1,21 @@
 {
-  "processor": "Intel(R) Xeon(R) 6975P-C",
+  "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
   "results": [
     {
       "callers": 1,
       "requests": 2000,
-      "per_second": 563,
-      "p50_ms": 1.7,
-      "p95_ms": 1.96,
-      "p99_ms": 2.21
+      "per_second": 440,
+      "p50_ms": 2.21,
+      "p95_ms": 2.44,
+      "p99_ms": 2.75
     },
     {
       "callers": 8,
       "requests": 2000,
-      "per_second": 608,
-      "p50_ms": 13.02,
-      "p95_ms": 16.16,
-      "p99_ms": 17.71
+      "per_second": 417,
+      "p50_ms": 19.12,
+      "p95_ms": 23.83,
+      "p99_ms": 25.87
     }
   ],
   "image_bytes": 289365504
