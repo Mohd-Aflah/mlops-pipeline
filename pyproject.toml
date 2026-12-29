@@ -1,0 +1,34 @@
+[project]
+name = "mlops-pipeline"
+version = "1.0.0"
+description = "The full life of a bike rental model: checks, training, registry, service, alarm, retraining, rollback"
+authors = [{ name = "Mohammed Aflah", email = "support@aflah.xyz" }]
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2",
+  "pandas>=2.2",
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "prometheus-client>=0.21",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.6"]
+
+[project.scripts]
+bikeops = "bikeops.cli:main"
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["bikeops"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"

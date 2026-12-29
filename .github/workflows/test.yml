@@ -1,0 +1,34 @@
+name: Tests
+on: [push, pull_request]
+permissions: {}
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          pip install --only-binary :all: -r requirements-dev.txt
+      - run: ruff check . && ruff format --check .
+      - run: python -m pytest
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts && npm test && npm run build
+        working-directory: web
+  container:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          pip install --only-binary :all: -r requirements.txt
+      - run: bash container-test.sh

@@ -1,0 +1,300 @@
+{
+  "weeks": [
+    "2011-06-27",
+    "2011-12-26"
+  ],
+  "chosen": {
+    "settings": {
+      "half_life": 4,
+      "shrink": 1e-05
+    },
+    "test_weeks": 1,
+    "alarm": {
+      "weeks": 2,
+      "level": 0.13,
+      "error": 0.28
+    },
+    "level": 4
+  },
+  "models": [
+    {
+      "half_life": 0,
+      "shrink": 0.0001,
+      "test_weeks": 1,
+      "error": 0.2143
+    },
+    {
+      "half_life": 0,
+      "shrink": 0.0001,
+      "test_weeks": 2,
+      "error": 0.2182
+    },
+    {
+      "half_life": 0,
+      "shrink": 1e-05,
+      "test_weeks": 1,
+      "error": 0.2134
+    },
+    {
+      "half_life": 0,
+      "shrink": 1e-05,
+      "test_weeks": 2,
+      "error": 0.2174
+    },
+    {
+      "half_life": 26,
+      "shrink": 0.0001,
+      "test_weeks": 1,
+      "error": 0.2066
+    },
+    {
+      "half_life": 26,
+      "shrink": 0.0001,
+      "test_weeks": 2,
+      "error": 0.2118
+    },
+    {
+      "half_life": 26,
+      "shrink": 1e-05,
+      "test_weeks": 1,
+      "error": 0.2058
+    },
+    {
+      "half_life": 26,
+      "shrink": 1e-05,
+      "test_weeks": 2,
+      "error": 0.2109
+    },
+    {
+      "half_life": 13,
+      "shrink": 0.0001,
+      "test_weeks": 1,
+      "error": 0.1998
+    },
+    {
+      "half_life": 13,
+      "shrink": 0.0001,
+      "test_weeks": 2,
+      "error": 0.2059
+    },
+    {
+      "half_life": 13,
+      "shrink": 1e-05,
+      "test_weeks": 1,
+      "error": 0.1989
+    },
+    {
+      "half_life": 13,
+      "shrink": 1e-05,
+      "test_weeks": 2,
+      "error": 0.205
+    },
+    {
+      "half_life": 8,
+      "shrink": 0.0001,
+      "test_weeks": 1,
+      "error": 0.1937
+    },
+    {
+      "half_life": 8,
+      "shrink": 0.0001,
+      "test_weeks": 2,
+      "error": 0.2002
+    },
+    {
+      "half_life": 8,
+      "shrink": 1e-05,
+      "test_weeks": 1,
+      "error": 0.1927
+    },
+    {
+      "half_life": 8,
+      "shrink": 1e-05,
+      "test_weeks": 2,
+      "error": 0.1992
+    },
+    {
+      "half_life": 4,
+      "shrink": 0.0001,
+      "test_weeks": 1,
+      "error": 0.1846
+    },
+    {
+      "half_life": 4,
+      "shrink": 0.0001,
+      "test_weeks": 2,
+      "error": 0.1881
+    },
+    {
+      "half_life": 4,
+      "shrink": 1e-05,
+      "test_weeks": 1,
+      "error": 0.1842
+    },
+    {
+      "half_life": 4,
+      "shrink": 1e-05,
+      "test_weeks": 2,
+      "error": 0.187
+    },
+    {
+      "half_life": 2,
+      "shrink": 0.0001,
+      "test_weeks": 1,
+      "error": 0.1928
+    },
+    {
+      "half_life": 2,
+      "shrink": 0.0001,
+      "test_weeks": 2,
+      "error": 0.196
+    },
+    {
+      "half_life": 2,
+      "shrink": 1e-05,
+      "test_weeks": 1,
+      "error": 0.1891
+    },
+    {
+      "half_life": 2,
+      "shrink": 1e-05,
+      "test_weeks": 2,
+      "error": 0.1936
+    }
+  ],
+  "levels": [
+    {
+      "weeks": 1,
+      "error": 0.2059
+    },
+    {
+      "weeks": 2,
+      "error": 0.2064
+    },
+    {
+      "weeks": 4,
+      "error": 0.2051
+    },
+    {
+      "weeks": 8,
+      "error": 0.2053
+    }
+  ],
+  "alarms": [
+    {
+      "weeks": 1,
+      "level": 0.25,
+      "error": 0.45,
+      "wait": 4.98
+    },
+    {
+      "weeks": 2,
+      "level": 0.13,
+      "error": 0.28,
+      "wait": 1.89
+    },
+    {
+      "weeks": 3,
+      "level": 0.13,
+      "error": 0.26,
+      "wait": 2.39
+    },
+    {
+      "weeks": 4,
+      "level": 0.09,
+      "error": 0.3,
+      "wait": 2.46
+    }
+  ],
+  "alarm_2011": {
+    "weeks_watched": 52,
+    "false_alarms": 1,
+    "longest_wait": 12,
+    "injected": {
+      "Demand up 30%": {
+        "starts": 37,
+        "caught": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "caught_in_4": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "median_wait": 1.0
+      },
+      "Demand up 15%": {
+        "starts": 37,
+        "caught": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "caught_in_4": [
+          0.86486,
+          0.67568,
+          1.0
+        ],
+        "median_wait": 2.0
+      },
+      "Demand down 15%": {
+        "starts": 37,
+        "caught": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "caught_in_4": [
+          0.83784,
+          0.67568,
+          0.97297
+        ],
+        "median_wait": 2.0
+      },
+      "Demand down 30%": {
+        "starts": 37,
+        "caught": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "caught_in_4": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "median_wait": 1.0
+      },
+      "Clock one hour late": {
+        "starts": 37,
+        "caught": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "caught_in_4": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "median_wait": 2.0
+      },
+      "Thermometer stuck at 5 \u00b0C": {
+        "starts": 37,
+        "caught": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "caught_in_4": [
+          0.91892,
+          0.75676,
+          1.0
+        ],
+        "median_wait": 1.0
+      }
+    }
+  }
+}

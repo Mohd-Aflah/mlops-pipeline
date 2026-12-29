@@ -1,0 +1,54 @@
+{
+  "sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+  "hours": 17379,
+  "checks": [
+    {
+      "name": "No empty values",
+      "passed": true,
+      "found": "0 empty",
+      "warning": false
+    },
+    {
+      "name": "Values in a sensible range",
+      "passed": true,
+      "found": "0 outside",
+      "warning": false
+    },
+    {
+      "name": "Each hour appears once",
+      "passed": true,
+      "found": "0 repeated",
+      "warning": false
+    },
+    {
+      "name": "Hours are in order",
+      "passed": true,
+      "found": "in order",
+      "warning": false
+    },
+    {
+      "name": "Weekdays agree with the dates",
+      "passed": true,
+      "found": "0 disagree",
+      "warning": false
+    },
+    {
+      "name": "No week with a broken feed",
+      "passed": true,
+      "found": "164 hours missing, at most 36 in one week",
+      "warning": false
+    },
+    {
+      "name": "No missing hours",
+      "passed": false,
+      "found": "164 hours missing, at most 36 in one week",
+      "warning": true
+    },
+    {
+      "name": "Humidity sensor working",
+      "passed": false,
+      "found": "22 hours of zero, set to missing",
+      "warning": true
+    }
+  ]
+}

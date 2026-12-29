@@ -1,0 +1,2228 @@
+{
+  "weeks": [
+    "2012-01-02",
+    "2012-01-09",
+    "2012-01-16",
+    "2012-01-23",
+    "2012-01-30",
+    "2012-02-06",
+    "2012-02-13",
+    "2012-02-20",
+    "2012-02-27",
+    "2012-03-05",
+    "2012-03-12",
+    "2012-03-19",
+    "2012-03-26",
+    "2012-04-02",
+    "2012-04-09",
+    "2012-04-16",
+    "2012-04-23",
+    "2012-04-30",
+    "2012-05-07",
+    "2012-05-14",
+    "2012-05-21",
+    "2012-05-28",
+    "2012-06-04",
+    "2012-06-11",
+    "2012-06-18",
+    "2012-06-25",
+    "2012-07-02",
+    "2012-07-09",
+    "2012-07-16",
+    "2012-07-23",
+    "2012-07-30",
+    "2012-08-06",
+    "2012-08-13",
+    "2012-08-20",
+    "2012-08-27",
+    "2012-09-03",
+    "2012-09-10",
+    "2012-09-17",
+    "2012-09-24",
+    "2012-10-01",
+    "2012-10-08",
+    "2012-10-15",
+    "2012-10-22",
+    "2012-10-29",
+    "2012-11-05",
+    "2012-11-12",
+    "2012-11-19",
+    "2012-11-26",
+    "2012-12-03",
+    "2012-12-10",
+    "2012-12-17",
+    "2012-12-24"
+  ],
+  "hours": 8686,
+  "rentals": [
+    21871,
+    20266,
+    18342,
+    25838,
+    26403,
+    22320,
+    25679,
+    26349,
+    26192,
+    31185,
+    41755,
+    42077,
+    40226,
+    44087,
+    42764,
+    38934,
+    36826,
+    43440,
+    43867,
+    45828,
+    42323,
+    45867,
+    50380,
+    48765,
+    44212,
+    45116,
+    42250,
+    48068,
+    43659,
+    49778,
+    48625,
+    47735,
+    48181,
+    47566,
+    48667,
+    47920,
+    55022,
+    50722,
+    52959,
+    45948,
+    48161,
+    48717,
+    49331,
+    28762,
+    40675,
+    37299,
+    27315,
+    35137,
+    37762,
+    35966,
+    26696,
+    10720
+  ],
+  "errors": {
+    "never": [
+      0.32786,
+      0.29588,
+      0.35635
+    ],
+    "monthly": [
+      0.17264,
+      0.15058,
+      0.20052
+    ],
+    "alarm": [
+      0.17917,
+      0.15893,
+      0.20556
+    ],
+    "monthly_untested": [
+      0.16857,
+      0.14537,
+      0.19926
+    ],
+    "level": [
+      0.17101,
+      0.15498,
+      0.19349
+    ],
+    "last_week": [
+      0.257,
+      0.22295,
+      0.30075
+    ]
+  },
+  "gaps": [
+    {
+      "first": "never",
+      "second": "monthly",
+      "gap": [
+        0.15523,
+        0.10859,
+        0.19329
+      ],
+      "gap_single_weeks": [
+        0.15523,
+        0.12948,
+        0.17856
+      ]
+    },
+    {
+      "first": "never",
+      "second": "alarm",
+      "gap": [
+        0.14869,
+        0.10397,
+        0.18598
+      ],
+      "gap_single_weeks": [
+        0.14869,
+        0.1237,
+        0.17154
+      ]
+    },
+    {
+      "first": "never",
+      "second": "monthly_untested",
+      "gap": [
+        0.15929,
+        0.1107,
+        0.19779
+      ],
+      "gap_single_weeks": [
+        0.15929,
+        0.13249,
+        0.18302
+      ]
+    },
+    {
+      "first": "never",
+      "second": "level",
+      "gap": [
+        0.15686,
+        0.11423,
+        0.19284
+      ],
+      "gap_single_weeks": [
+        0.15686,
+        0.13199,
+        0.17913
+      ]
+    },
+    {
+      "first": "never",
+      "second": "last_week",
+      "gap": [
+        0.07086,
+        0.00789,
+        0.11993
+      ],
+      "gap_single_weeks": [
+        0.07086,
+        0.0327,
+        0.10399
+      ]
+    },
+    {
+      "first": "monthly",
+      "second": "alarm",
+      "gap": [
+        -0.00653,
+        -0.01373,
+        0.00022
+      ],
+      "gap_single_weeks": [
+        -0.00653,
+        -0.01365,
+        -0.00012
+      ]
+    },
+    {
+      "first": "monthly",
+      "second": "monthly_untested",
+      "gap": [
+        0.00406,
+        -0.0019,
+        0.00861
+      ],
+      "gap_single_weeks": [
+        0.00406,
+        -0.00031,
+        0.00804
+      ]
+    },
+    {
+      "first": "monthly",
+      "second": "level",
+      "gap": [
+        0.00163,
+        -0.01236,
+        0.01599
+      ],
+      "gap_single_weeks": [
+        0.00163,
+        -0.00766,
+        0.01101
+      ]
+    },
+    {
+      "first": "monthly",
+      "second": "last_week",
+      "gap": [
+        -0.08437,
+        -0.10972,
+        -0.06277
+      ],
+      "gap_single_weeks": [
+        -0.08437,
+        -0.10695,
+        -0.06428
+      ]
+    },
+    {
+      "first": "alarm",
+      "second": "monthly_untested",
+      "gap": [
+        0.0106,
+        0.00132,
+        0.01943
+      ],
+      "gap_single_weeks": [
+        0.0106,
+        0.00357,
+        0.01822
+      ]
+    },
+    {
+      "first": "alarm",
+      "second": "level",
+      "gap": [
+        0.00816,
+        -0.00393,
+        0.02148
+      ],
+      "gap_single_weeks": [
+        0.00816,
+        -0.00066,
+        0.01732
+      ]
+    },
+    {
+      "first": "alarm",
+      "second": "last_week",
+      "gap": [
+        -0.07783,
+        -0.10642,
+        -0.05343
+      ],
+      "gap_single_weeks": [
+        -0.07783,
+        -0.10098,
+        -0.05698
+      ]
+    },
+    {
+      "first": "monthly_untested",
+      "second": "level",
+      "gap": [
+        -0.00243,
+        -0.0167,
+        0.01285
+      ],
+      "gap_single_weeks": [
+        -0.00243,
+        -0.01166,
+        0.00715
+      ]
+    },
+    {
+      "first": "monthly_untested",
+      "second": "last_week",
+      "gap": [
+        -0.08843,
+        -0.11127,
+        -0.06836
+      ],
+      "gap_single_weeks": [
+        -0.08843,
+        -0.10933,
+        -0.06956
+      ]
+    },
+    {
+      "first": "level",
+      "second": "last_week",
+      "gap": [
+        -0.086,
+        -0.11457,
+        -0.06046
+      ],
+      "gap_single_weeks": [
+        -0.086,
+        -0.10793,
+        -0.0658
+      ]
+    }
+  ],
+  "without_weather": {
+    "errors": {
+      "never": [
+        0.46624,
+        0.41881,
+        0.50204
+      ],
+      "monthly": [
+        0.26721,
+        0.21772,
+        0.33191
+      ],
+      "alarm": [
+        0.25957,
+        0.21631,
+        0.31699
+      ],
+      "monthly_untested": [
+        0.25181,
+        0.20635,
+        0.3116
+      ],
+      "level": [
+        0.2308,
+        0.20418,
+        0.26795
+      ],
+      "last_week": [
+        0.257,
+        0.22295,
+        0.30075
+      ]
+    },
+    "gaps": [
+      {
+        "first": "never",
+        "second": "monthly",
+        "gap": [
+          0.19903,
+          0.10272,
+          0.27372
+        ],
+        "gap_single_weeks": [
+          0.19903,
+          0.14597,
+          0.24462
+        ]
+      },
+      {
+        "first": "never",
+        "second": "alarm",
+        "gap": [
+          0.20667,
+          0.11618,
+          0.27715
+        ],
+        "gap_single_weeks": [
+          0.20667,
+          0.15835,
+          0.24838
+        ]
+      },
+      {
+        "first": "never",
+        "second": "monthly_untested",
+        "gap": [
+          0.21443,
+          0.12136,
+          0.28687
+        ],
+        "gap_single_weeks": [
+          0.21443,
+          0.16285,
+          0.25839
+        ]
+      },
+      {
+        "first": "never",
+        "second": "level",
+        "gap": [
+          0.23544,
+          0.1618,
+          0.29096
+        ],
+        "gap_single_weeks": [
+          0.23544,
+          0.19535,
+          0.26987
+        ]
+      },
+      {
+        "first": "never",
+        "second": "last_week",
+        "gap": [
+          0.20923,
+          0.12575,
+          0.27323
+        ],
+        "gap_single_weeks": [
+          0.20923,
+          0.1634,
+          0.24968
+        ]
+      },
+      {
+        "first": "monthly",
+        "second": "alarm",
+        "gap": [
+          0.00764,
+          -0.00155,
+          0.01754
+        ],
+        "gap_single_weeks": [
+          0.00764,
+          -0.00047,
+          0.01655
+        ]
+      },
+      {
+        "first": "monthly",
+        "second": "monthly_untested",
+        "gap": [
+          0.0154,
+          0.00825,
+          0.02295
+        ],
+        "gap_single_weeks": [
+          0.0154,
+          0.01046,
+          0.02053
+        ]
+      },
+      {
+        "first": "monthly",
+        "second": "level",
+        "gap": [
+          0.03641,
+          0.0074,
+          0.07143
+        ],
+        "gap_single_weeks": [
+          0.03641,
+          0.01649,
+          0.05812
+        ]
+      },
+      {
+        "first": "monthly",
+        "second": "last_week",
+        "gap": [
+          0.01021,
+          -0.01897,
+          0.04266
+        ],
+        "gap_single_weeks": [
+          0.01021,
+          -0.01598,
+          0.03885
+        ]
+      },
+      {
+        "first": "alarm",
+        "second": "monthly_untested",
+        "gap": [
+          0.00776,
+          0.00232,
+          0.01289
+        ],
+        "gap_single_weeks": [
+          0.00776,
+          0.00088,
+          0.01442
+        ]
+      },
+      {
+        "first": "alarm",
+        "second": "level",
+        "gap": [
+          0.02877,
+          0.00656,
+          0.05601
+        ],
+        "gap_single_weeks": [
+          0.02877,
+          0.01295,
+          0.04555
+        ]
+      },
+      {
+        "first": "alarm",
+        "second": "last_week",
+        "gap": [
+          0.00256,
+          -0.02088,
+          0.02945
+        ],
+        "gap_single_weeks": [
+          0.00256,
+          -0.02155,
+          0.02798
+        ]
+      },
+      {
+        "first": "monthly_untested",
+        "second": "level",
+        "gap": [
+          0.02101,
+          -0.00258,
+          0.04959
+        ],
+        "gap_single_weeks": [
+          0.02101,
+          0.00429,
+          0.03951
+        ]
+      },
+      {
+        "first": "monthly_untested",
+        "second": "last_week",
+        "gap": [
+          -0.0052,
+          -0.02902,
+          0.0216
+        ],
+        "gap_single_weeks": [
+          -0.0052,
+          -0.02931,
+          0.02147
+        ]
+      },
+      {
+        "first": "level",
+        "second": "last_week",
+        "gap": [
+          -0.0262,
+          -0.04525,
+          -0.00962
+        ],
+        "gap_single_weeks": [
+          -0.0262,
+          -0.04666,
+          -0.0072
+        ]
+      }
+    ]
+  },
+  "runs": {
+    "never": {
+      "error": [
+        0.1914,
+        0.1763,
+        0.2171,
+        0.2251,
+        0.1902,
+        0.1575,
+        0.1821,
+        0.2098,
+        0.2088,
+        0.2189,
+        0.2787,
+        0.3732,
+        0.3379,
+        0.2832,
+        0.2695,
+        0.3196,
+        0.2815,
+        0.291,
+        0.2728,
+        0.3059,
+        0.2686,
+        0.3326,
+        0.2854,
+        0.3151,
+        0.2704,
+        0.2956,
+        0.3575,
+        0.314,
+        0.3821,
+        0.3478,
+        0.3685,
+        0.3333,
+        0.3353,
+        0.3484,
+        0.3415,
+        0.3927,
+        0.3482,
+        0.3848,
+        0.3868,
+        0.4084,
+        0.4393,
+        0.415,
+        0.3929,
+        0.4253,
+        0.376,
+        0.4108,
+        0.3275,
+        0.3781,
+        0.3995,
+        0.3877,
+        0.3321,
+        0.5476
+      ],
+      "predicted": [
+        21687,
+        18572,
+        16563,
+        20673,
+        22915,
+        19838,
+        22601,
+        21642,
+        24039,
+        24900,
+        30615,
+        26505,
+        26874,
+        32012,
+        31456,
+        27975,
+        27093,
+        31141,
+        32443,
+        33545,
+        31627,
+        32035,
+        36137,
+        33664,
+        32436,
+        32546,
+        29330,
+        33224,
+        27707,
+        32527,
+        31090,
+        32366,
+        33092,
+        31548,
+        32637,
+        29940,
+        35898,
+        31820,
+        32594,
+        27844,
+        27039,
+        28758,
+        30007,
+        17461,
+        25414,
+        22175,
+        22573,
+        21899,
+        22695,
+        22076,
+        20871,
+        15572
+      ],
+      "versions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "alarms": [
+        {
+          "week": "2012-01-30",
+          "cause": "rentals 19% above forecast"
+        },
+        {
+          "week": "2012-02-06",
+          "cause": "rentals 20% above forecast"
+        },
+        {
+          "week": "2012-02-13",
+          "cause": "rentals 14% above forecast"
+        },
+        {
+          "week": "2012-02-20",
+          "cause": "rentals 13% above forecast"
+        },
+        {
+          "week": "2012-02-27",
+          "cause": "rentals 18% above forecast"
+        },
+        {
+          "week": "2012-03-05",
+          "cause": "rentals 15% above forecast"
+        },
+        {
+          "week": "2012-03-12",
+          "cause": "rentals 17% above forecast"
+        },
+        {
+          "week": "2012-03-19",
+          "cause": "rentals 31% above forecast"
+        },
+        {
+          "week": "2012-03-26",
+          "cause": "rentals 47% above forecast"
+        },
+        {
+          "week": "2012-04-02",
+          "cause": "rentals 54% above forecast"
+        },
+        {
+          "week": "2012-04-09",
+          "cause": "rentals 43% above forecast"
+        },
+        {
+          "week": "2012-04-16",
+          "cause": "rentals 37% above forecast"
+        },
+        {
+          "week": "2012-04-23",
+          "cause": "rentals 37% above forecast"
+        },
+        {
+          "week": "2012-04-30",
+          "cause": "rentals 38% above forecast"
+        },
+        {
+          "week": "2012-05-07",
+          "cause": "rentals 38% above forecast"
+        },
+        {
+          "week": "2012-05-14",
+          "cause": "rentals 37% above forecast"
+        },
+        {
+          "week": "2012-05-21",
+          "cause": "rentals 36% above forecast"
+        },
+        {
+          "week": "2012-05-28",
+          "cause": "rentals 35% above forecast"
+        },
+        {
+          "week": "2012-06-04",
+          "cause": "rentals 39% above forecast"
+        },
+        {
+          "week": "2012-06-11",
+          "cause": "rentals 41% above forecast"
+        },
+        {
+          "week": "2012-06-18",
+          "cause": "rentals 42% above forecast"
+        },
+        {
+          "week": "2012-06-25",
+          "cause": "rentals 41% above forecast"
+        },
+        {
+          "week": "2012-07-02",
+          "cause": "rentals 37% above forecast"
+        },
+        {
+          "week": "2012-07-09",
+          "cause": "rentals 41% above forecast"
+        },
+        {
+          "week": "2012-07-16",
+          "cause": "rentals 44% above forecast"
+        },
+        {
+          "week": "2012-07-23",
+          "cause": "rentals 51% above forecast"
+        },
+        {
+          "week": "2012-07-30",
+          "cause": "rentals 55% above forecast"
+        },
+        {
+          "week": "2012-08-06",
+          "cause": "rentals 55% above forecast"
+        },
+        {
+          "week": "2012-08-13",
+          "cause": "rentals 52% above forecast"
+        },
+        {
+          "week": "2012-08-20",
+          "cause": "rentals 47% above forecast"
+        },
+        {
+          "week": "2012-08-27",
+          "cause": "rentals 48% above forecast"
+        },
+        {
+          "week": "2012-09-03",
+          "cause": "rentals 50% above forecast"
+        },
+        {
+          "week": "2012-09-10",
+          "cause": "rentals 54% above forecast"
+        },
+        {
+          "week": "2012-09-17",
+          "cause": "rentals 56% above forecast"
+        },
+        {
+          "week": "2012-09-24",
+          "cause": "rentals 56% above forecast"
+        },
+        {
+          "week": "2012-10-01",
+          "cause": "rentals 61% above forecast"
+        },
+        {
+          "week": "2012-10-08",
+          "cause": "rentals 64% above forecast"
+        },
+        {
+          "week": "2012-10-15",
+          "cause": "rentals 71% above forecast"
+        },
+        {
+          "week": "2012-10-22",
+          "cause": "rentals 74% above forecast"
+        },
+        {
+          "week": "2012-10-29",
+          "cause": "rentals 67% above forecast"
+        },
+        {
+          "week": "2012-11-05",
+          "cause": "rentals 65% above forecast"
+        },
+        {
+          "week": "2012-11-12",
+          "cause": "rentals 62% above forecast"
+        },
+        {
+          "week": "2012-11-19",
+          "cause": "rentals 64% above forecast"
+        },
+        {
+          "week": "2012-11-26",
+          "cause": "rentals 44% above forecast"
+        },
+        {
+          "week": "2012-12-03",
+          "cause": "rentals 40% above forecast"
+        },
+        {
+          "week": "2012-12-10",
+          "cause": "rentals 63% above forecast"
+        },
+        {
+          "week": "2012-12-17",
+          "cause": "rentals 65% above forecast"
+        },
+        {
+          "week": "2012-12-24",
+          "cause": "rentals 46% above forecast"
+        }
+      ],
+      "log": [
+        {
+          "week": "2012-01-02",
+          "action": "promoted",
+          "version": 1,
+          "why": "first version"
+        }
+      ]
+    },
+    "monthly": {
+      "error": [
+        0.1914,
+        0.1763,
+        0.2171,
+        0.2251,
+        0.1902,
+        0.1575,
+        0.1821,
+        0.2098,
+        0.1866,
+        0.1829,
+        0.2661,
+        0.3392,
+        0.21,
+        0.2155,
+        0.1401,
+        0.2371,
+        0.097,
+        0.1267,
+        0.1171,
+        0.149,
+        0.1401,
+        0.1727,
+        0.1392,
+        0.1476,
+        0.0995,
+        0.1277,
+        0.2242,
+        0.1183,
+        0.1873,
+        0.1214,
+        0.1486,
+        0.1421,
+        0.0977,
+        0.1178,
+        0.1065,
+        0.1553,
+        0.1144,
+        0.1662,
+        0.1424,
+        0.184,
+        0.1476,
+        0.1469,
+        0.1377,
+        0.2174,
+        0.1681,
+        0.1436,
+        0.4601,
+        0.2023,
+        0.1674,
+        0.1613,
+        0.311,
+        1.0831
+      ],
+      "predicted": [
+        21687,
+        18572,
+        16563,
+        20673,
+        22915,
+        19838,
+        22601,
+        21642,
+        25517,
+        25982,
+        31018,
+        27980,
+        31985,
+        38471,
+        38679,
+        35505,
+        36219,
+        43990,
+        44696,
+        46009,
+        43540,
+        42753,
+        45080,
+        45531,
+        42907,
+        42545,
+        37285,
+        44707,
+        39738,
+        45128,
+        43121,
+        44150,
+        48591,
+        46143,
+        47493,
+        46234,
+        49538,
+        45178,
+        46399,
+        40493,
+        43293,
+        45286,
+        45703,
+        23973,
+        38427,
+        36372,
+        36661,
+        30621,
+        35330,
+        32713,
+        31512,
+        21915
+      ],
+      "versions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        7,
+        7,
+        7,
+        7,
+        8,
+        8,
+        8,
+        8,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        11,
+        11,
+        11,
+        11,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "alarms": [
+        {
+          "week": "2012-01-30",
+          "cause": "rentals 19% above forecast"
+        },
+        {
+          "week": "2012-02-06",
+          "cause": "rentals 20% above forecast"
+        },
+        {
+          "week": "2012-02-13",
+          "cause": "rentals 14% above forecast"
+        },
+        {
+          "week": "2012-02-20",
+          "cause": "rentals 13% above forecast"
+        },
+        {
+          "week": "2012-02-27",
+          "cause": "rentals 18% above forecast"
+        },
+        {
+          "week": "2012-03-19",
+          "cause": "rentals 28% above forecast"
+        },
+        {
+          "week": "2012-03-26",
+          "cause": "rentals 42% above forecast"
+        },
+        {
+          "week": "2012-04-09",
+          "cause": "rentals 20% above forecast"
+        },
+        {
+          "week": "2012-10-01",
+          "cause": "rentals 13% above forecast"
+        },
+        {
+          "week": "2012-10-08",
+          "cause": "rentals 14% above forecast"
+        },
+        {
+          "week": "2012-12-03",
+          "cause": "misses at 32% of rentals"
+        }
+      ],
+      "log": [
+        {
+          "week": "2012-01-02",
+          "action": "promoted",
+          "version": 1,
+          "why": "first version"
+        },
+        {
+          "week": "2012-01-30",
+          "action": "refused",
+          "version": 2,
+          "why": "scheduled, error 23.9% against 22.5%"
+        },
+        {
+          "week": "2012-02-27",
+          "action": "promoted",
+          "version": 3,
+          "why": "scheduled, error 16.4% against 21.0%"
+        },
+        {
+          "week": "2012-03-26",
+          "action": "promoted",
+          "version": 4,
+          "why": "scheduled, error 21.6% against 33.9%"
+        },
+        {
+          "week": "2012-04-23",
+          "action": "promoted",
+          "version": 5,
+          "why": "scheduled, error 19.7% against 23.7%"
+        },
+        {
+          "week": "2012-05-21",
+          "action": "refused",
+          "version": 6,
+          "why": "scheduled, error 15.0% against 14.9%"
+        },
+        {
+          "week": "2012-06-18",
+          "action": "promoted",
+          "version": 7,
+          "why": "scheduled, error 10.5% against 14.8%"
+        },
+        {
+          "week": "2012-07-16",
+          "action": "promoted",
+          "version": 8,
+          "why": "scheduled, error 11.4% against 11.8%"
+        },
+        {
+          "week": "2012-08-13",
+          "action": "promoted",
+          "version": 9,
+          "why": "scheduled, error 9.7% against 14.2%"
+        },
+        {
+          "week": "2012-09-10",
+          "action": "refused",
+          "version": 10,
+          "why": "scheduled, error 16.2% against 15.5%"
+        },
+        {
+          "week": "2012-10-08",
+          "action": "promoted",
+          "version": 11,
+          "why": "scheduled, error 15.9% against 18.4%"
+        },
+        {
+          "week": "2012-11-05",
+          "action": "promoted",
+          "version": 12,
+          "why": "scheduled, error 14.4% against 21.7%"
+        },
+        {
+          "week": "2012-12-03",
+          "action": "refused",
+          "version": 13,
+          "why": "scheduled, error 22.9% against 20.2%"
+        }
+      ]
+    },
+    "alarm": {
+      "error": [
+        0.1914,
+        0.1763,
+        0.2171,
+        0.2251,
+        0.1902,
+        0.1507,
+        0.1609,
+        0.1858,
+        0.1866,
+        0.1829,
+        0.2661,
+        0.3296,
+        0.2573,
+        0.2115,
+        0.148,
+        0.1912,
+        0.1009,
+        0.132,
+        0.1128,
+        0.1511,
+        0.1341,
+        0.1905,
+        0.1526,
+        0.1516,
+        0.2243,
+        0.1147,
+        0.218,
+        0.1084,
+        0.2036,
+        0.1399,
+        0.1559,
+        0.156,
+        0.1212,
+        0.1638,
+        0.1403,
+        0.157,
+        0.1091,
+        0.1456,
+        0.1438,
+        0.1627,
+        0.1684,
+        0.1622,
+        0.1508,
+        0.2537,
+        0.1681,
+        0.1436,
+        0.4601,
+        0.2023,
+        0.1674,
+        0.1613,
+        0.311,
+        1.0831
+      ],
+      "predicted": [
+        21687,
+        18572,
+        16563,
+        20673,
+        22915,
+        20401,
+        22920,
+        22616,
+        25517,
+        25982,
+        31018,
+        28511,
+        30065,
+        38158,
+        38668,
+        37487,
+        35960,
+        43716,
+        43865,
+        45567,
+        43009,
+        41740,
+        44584,
+        44914,
+        36816,
+        43570,
+        38162,
+        45798,
+        38780,
+        45316,
+        43382,
+        44956,
+        46252,
+        43838,
+        44968,
+        43476,
+        49802,
+        45440,
+        46214,
+        42430,
+        41807,
+        44187,
+        44717,
+        22805,
+        38427,
+        36372,
+        36661,
+        30621,
+        35330,
+        32713,
+        31512,
+        21915
+      ],
+      "versions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        9,
+        9,
+        9,
+        9,
+        9,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "alarms": [
+        {
+          "week": "2012-01-30",
+          "cause": "rentals 19% above forecast"
+        },
+        {
+          "week": "2012-02-06",
+          "cause": "rentals 20% above forecast"
+        },
+        {
+          "week": "2012-02-27",
+          "cause": "rentals 14% above forecast"
+        },
+        {
+          "week": "2012-03-19",
+          "cause": "rentals 28% above forecast"
+        },
+        {
+          "week": "2012-04-02",
+          "cause": "rentals 41% above forecast"
+        },
+        {
+          "week": "2012-04-16",
+          "cause": "rentals 13% above forecast"
+        },
+        {
+          "week": "2012-06-25",
+          "cause": "rentals 14% above forecast"
+        },
+        {
+          "week": "2012-10-01",
+          "cause": "rentals 13% above forecast"
+        },
+        {
+          "week": "2012-11-05",
+          "cause": "rentals 16% above forecast"
+        },
+        {
+          "week": "2012-12-03",
+          "cause": "misses at 32% of rentals"
+        }
+      ],
+      "log": [
+        {
+          "week": "2012-01-02",
+          "action": "promoted",
+          "version": 1,
+          "why": "first version"
+        },
+        {
+          "week": "2012-01-30",
+          "action": "refused",
+          "version": 2,
+          "why": "alarm: rentals 19% above forecast, error 23.9% against 22.5%"
+        },
+        {
+          "week": "2012-02-06",
+          "action": "promoted",
+          "version": 3,
+          "why": "alarm: rentals 20% above forecast, error 16.3% against 19.0%"
+        },
+        {
+          "week": "2012-02-27",
+          "action": "promoted",
+          "version": 4,
+          "why": "alarm: rentals 14% above forecast, error 16.4% against 18.6%"
+        },
+        {
+          "week": "2012-03-19",
+          "action": "promoted",
+          "version": 5,
+          "why": "alarm: rentals 28% above forecast, error 23.4% against 26.6%"
+        },
+        {
+          "week": "2012-04-02",
+          "action": "promoted",
+          "version": 6,
+          "why": "alarm: rentals 41% above forecast, error 21.1% against 25.7%"
+        },
+        {
+          "week": "2012-04-16",
+          "action": "promoted",
+          "version": 7,
+          "why": "alarm: rentals 13% above forecast, error 10.8% against 14.8%"
+        },
+        {
+          "week": "2012-06-25",
+          "action": "promoted",
+          "version": 8,
+          "why": "alarm: rentals 14% above forecast, error 9.8% against 22.4%"
+        },
+        {
+          "week": "2012-10-01",
+          "action": "promoted",
+          "version": 9,
+          "why": "alarm: rentals 13% above forecast, error 8.8% against 14.4%"
+        },
+        {
+          "week": "2012-11-05",
+          "action": "promoted",
+          "version": 10,
+          "why": "alarm: rentals 16% above forecast, error 14.4% against 25.4%"
+        },
+        {
+          "week": "2012-12-03",
+          "action": "refused",
+          "version": 11,
+          "why": "alarm: misses at 32% of rentals, error 22.9% against 20.2%"
+        }
+      ]
+    },
+    "monthly_untested": {
+      "error": [
+        0.2465,
+        0.2044,
+        0.2699,
+        0.265,
+        0.1631,
+        0.1507,
+        0.1609,
+        0.1858,
+        0.1818,
+        0.1637,
+        0.2562,
+        0.332,
+        0.2107,
+        0.2115,
+        0.148,
+        0.2022,
+        0.1018,
+        0.1277,
+        0.1164,
+        0.146,
+        0.1259,
+        0.1855,
+        0.115,
+        0.1254,
+        0.0978,
+        0.1147,
+        0.218,
+        0.1084,
+        0.172,
+        0.1116,
+        0.1344,
+        0.1279,
+        0.0982,
+        0.1123,
+        0.1054,
+        0.158,
+        0.103,
+        0.1565,
+        0.14,
+        0.1813,
+        0.1557,
+        0.1512,
+        0.1284,
+        0.2561,
+        0.1697,
+        0.1541,
+        0.4699,
+        0.1888,
+        0.1548,
+        0.121,
+        0.2876,
+        1.2061
+      ],
+      "predicted": [
+        21594,
+        17412,
+        15493,
+        19615,
+        23487,
+        20401,
+        22920,
+        22616,
+        26135,
+        26563,
+        31479,
+        28269,
+        32162,
+        38158,
+        38668,
+        37506,
+        36229,
+        44094,
+        44670,
+        46371,
+        43341,
+        44067,
+        46824,
+        45457,
+        43918,
+        43570,
+        38162,
+        45798,
+        40535,
+        45791,
+        44099,
+        45148,
+        48729,
+        46183,
+        47630,
+        46004,
+        50128,
+        45464,
+        46781,
+        40294,
+        42152,
+        45422,
+        46208,
+        22973,
+        38298,
+        36213,
+        36779,
+        31127,
+        36831,
+        34628,
+        32622,
+        23496
+      ],
+      "versions": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        6,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        7,
+        8,
+        8,
+        8,
+        8,
+        9,
+        9,
+        9,
+        9,
+        10,
+        10,
+        10,
+        10,
+        11,
+        11,
+        11,
+        11,
+        12,
+        12,
+        12,
+        12,
+        13,
+        13,
+        13,
+        13
+      ],
+      "alarms": [
+        {
+          "week": "2012-01-23",
+          "cause": "rentals 17% above forecast"
+        },
+        {
+          "week": "2012-01-30",
+          "cause": "rentals 26% above forecast"
+        },
+        {
+          "week": "2012-02-27",
+          "cause": "rentals 14% above forecast"
+        },
+        {
+          "week": "2012-03-19",
+          "cause": "rentals 26% above forecast"
+        },
+        {
+          "week": "2012-03-26",
+          "cause": "rentals 40% above forecast"
+        },
+        {
+          "week": "2012-04-09",
+          "cause": "rentals 20% above forecast"
+        },
+        {
+          "week": "2012-04-16",
+          "cause": "rentals 13% above forecast"
+        },
+        {
+          "week": "2012-10-08",
+          "cause": "rentals 14% above forecast"
+        },
+        {
+          "week": "2012-11-26",
+          "cause": "misses at 29% of rentals"
+        },
+        {
+          "week": "2012-12-03",
+          "cause": "misses at 31% of rentals"
+        }
+      ],
+      "log": [
+        {
+          "week": "2012-01-02",
+          "action": "promoted",
+          "version": 1,
+          "why": "first version, not tested"
+        },
+        {
+          "week": "2012-01-30",
+          "action": "promoted",
+          "version": 2,
+          "why": "scheduled, not tested"
+        },
+        {
+          "week": "2012-02-27",
+          "action": "promoted",
+          "version": 3,
+          "why": "scheduled, not tested"
+        },
+        {
+          "week": "2012-03-26",
+          "action": "promoted",
+          "version": 4,
+          "why": "scheduled, not tested"
+        },
+        {
+          "week": "2012-04-23",
+          "action": "promoted",
+          "version": 5,
+          "why": "scheduled, not tested"
+        },
+        {
+          "week": "2012-05-21",
+          "action": "promoted",
+          "version": 6,
+          "why": "scheduled, not tested"
+        },
+        {
+          "week": "2012-06-18",
+          "action": "promoted",
+          "version": 7,
+          "why": "scheduled, not tested"
+        },
+        {
+          "week": "2012-07-16",
+          "action": "promoted",
+          "version": 8,
+          "why": "scheduled, not tested"
+        },
+        {
+          "week": "2012-08-13",
+          "action": "promoted",
+          "version": 9,
+          "why": "scheduled, not tested"
+        },
+        {
+          "week": "2012-09-10",
+          "action": "promoted",
+          "version": 10,
+          "why": "scheduled, not tested"
+        },
+        {
+          "week": "2012-10-08",
+          "action": "promoted",
+          "version": 11,
+          "why": "scheduled, not tested"
+        },
+        {
+          "week": "2012-11-05",
+          "action": "promoted",
+          "version": 12,
+          "why": "scheduled, not tested"
+        },
+        {
+          "week": "2012-12-03",
+          "action": "promoted",
+          "version": 13,
+          "why": "scheduled, not tested"
+        }
+      ]
+    },
+    "level": {
+      "error": [
+        0.2038,
+        0.2208,
+        0.2595,
+        0.2432,
+        0.1737,
+        0.1424,
+        0.1708,
+        0.1433,
+        0.1995,
+        0.1583,
+        0.1952,
+        0.2339,
+        0.1927,
+        0.1672,
+        0.1329,
+        0.1983,
+        0.1318,
+        0.1396,
+        0.1222,
+        0.1557,
+        0.1578,
+        0.1505,
+        0.1444,
+        0.1233,
+        0.1371,
+        0.1527,
+        0.2629,
+        0.1209,
+        0.2077,
+        0.16,
+        0.1616,
+        0.1651,
+        0.1447,
+        0.1744,
+        0.1647,
+        0.1735,
+        0.1029,
+        0.1477,
+        0.1214,
+        0.167,
+        0.1508,
+        0.1254,
+        0.1456,
+        0.1725,
+        0.1484,
+        0.1404,
+        0.4287,
+        0.1746,
+        0.1531,
+        0.1127,
+        0.2772,
+        1.2511
+      ],
+      "predicted": [
+        19555,
+        16576,
+        14817,
+        20096,
+        25523,
+        22894,
+        26250,
+        25218,
+        27840,
+        28410,
+        35945,
+        32865,
+        35780,
+        45638,
+        45594,
+        40499,
+        38014,
+        42720,
+        44658,
+        46102,
+        43273,
+        43655,
+        49581,
+        46552,
+        45528,
+        45866,
+        41014,
+        46820,
+        39028,
+        47435,
+        46526,
+        49409,
+        50777,
+        47495,
+        48946,
+        44375,
+        54272,
+        48744,
+        50614,
+        44171,
+        43178,
+        47680,
+        50544,
+        29524,
+        43061,
+        36541,
+        37061,
+        33502,
+        34618,
+        33979,
+        31848,
+        24114
+      ],
+      "versions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "alarms": [
+        {
+          "week": "2012-01-16",
+          "cause": "rentals 17% above forecast"
+        },
+        {
+          "week": "2012-01-23",
+          "cause": "rentals 23% above forecast"
+        },
+        {
+          "week": "2012-01-30",
+          "cause": "rentals 27% above forecast"
+        },
+        {
+          "week": "2012-02-06",
+          "cause": "rentals 15% above forecast"
+        },
+        {
+          "week": "2012-03-19",
+          "cause": "rentals 13% above forecast"
+        },
+        {
+          "week": "2012-03-26",
+          "cause": "rentals 22% above forecast"
+        },
+        {
+          "week": "2012-04-02",
+          "cause": "rentals 20% above forecast"
+        },
+        {
+          "week": "2012-12-03",
+          "cause": "misses at 29% of rentals"
+        }
+      ],
+      "log": [
+        {
+          "week": "2012-01-02",
+          "action": "promoted",
+          "version": 1,
+          "why": "first version"
+        }
+      ]
+    },
+    "last_week": {
+      "error": [
+        0.3917,
+        0.4571,
+        0.3762,
+        0.3889,
+        0.2197,
+        0.268,
+        0.2758,
+        0.3342,
+        0.3658,
+        0.2958,
+        0.2911,
+        0.3147,
+        0.2949,
+        0.1706,
+        0.1965,
+        0.3269,
+        0.4682,
+        0.2163,
+        0.165,
+        0.2471,
+        0.2379,
+        0.276,
+        0.2508,
+        0.1242,
+        0.22,
+        0.1953,
+        0.2569,
+        0.2822,
+        0.2521,
+        0.1946,
+        0.1015,
+        0.1317,
+        0.1764,
+        0.1821,
+        0.1417,
+        0.2814,
+        0.2221,
+        0.1571,
+        0.154,
+        0.2495,
+        0.2429,
+        0.196,
+        0.1832,
+        0.4544,
+        0.268,
+        0.2505,
+        0.6606,
+        0.4641,
+        0.2097,
+        0.1622,
+        0.3996,
+        1.5938
+      ],
+      "predicted": [
+        14984,
+        21872,
+        20266,
+        18344,
+        25838,
+        26399,
+        22324,
+        25674,
+        26352,
+        26114,
+        31265,
+        41755,
+        42077,
+        40225,
+        44087,
+        42765,
+        38934,
+        36826,
+        43440,
+        43867,
+        45828,
+        42323,
+        45867,
+        50380,
+        48765,
+        44212,
+        45116,
+        42250,
+        48068,
+        43659,
+        49778,
+        48625,
+        47735,
+        48181,
+        47566,
+        48667,
+        47920,
+        55022,
+        50722,
+        52959,
+        45948,
+        48161,
+        48717,
+        39549,
+        38529,
+        40690,
+        37299,
+        27309,
+        35143,
+        37762,
+        35966,
+        26686
+      ]
+    }
+  },
+  "input_shift_weeks": 52,
+  "alarm_2012": {
+    "weeks_watched": 52,
+    "false_alarms": 2,
+    "longest_wait": 12,
+    "injected": {
+      "Demand up 30%": {
+        "starts": 37,
+        "caught": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "caught_in_4": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "median_wait": 1.0
+      },
+      "Demand up 15%": {
+        "starts": 37,
+        "caught": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "caught_in_4": [
+          0.89189,
+          0.78378,
+          0.97297
+        ],
+        "median_wait": 2.0
+      },
+      "Demand down 15%": {
+        "starts": 37,
+        "caught": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "caught_in_4": [
+          0.91892,
+          0.81081,
+          1.0
+        ],
+        "median_wait": 2.0
+      },
+      "Demand down 30%": {
+        "starts": 37,
+        "caught": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "caught_in_4": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "median_wait": 1.0
+      },
+      "Clock one hour late": {
+        "starts": 37,
+        "caught": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "caught_in_4": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "median_wait": 2.0
+      },
+      "Thermometer stuck at 5 \u00b0C": {
+        "starts": 37,
+        "caught": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "caught_in_4": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "median_wait": 1.0
+      }
+    }
+  },
+  "fresh_error": 0.138
+}
