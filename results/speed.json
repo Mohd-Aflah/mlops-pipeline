@@ -1,0 +1,22 @@
+{
+  "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "results": [
+    {
+      "callers": 1,
+      "requests": 2000,
+      "per_second": 434,
+      "p50_ms": 2.22,
+      "p95_ms": 2.74,
+      "p99_ms": 2.96
+    },
+    {
+      "callers": 8,
+      "requests": 2000,
+      "per_second": 402,
+      "p50_ms": 19.78,
+      "p95_ms": 24.75,
+      "p99_ms": 27.28
+    }
+  ],
+  "image_bytes": 92403741
+}
