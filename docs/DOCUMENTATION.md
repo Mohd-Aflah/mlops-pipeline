@@ -42,7 +42,7 @@ A Poisson regression with 256 inputs: the hour of the week, the hour on working 
 
 - **Why not boosted trees.** This project is about the life of a model. A regression trains in seconds, gives the same file every time, and is saved as plain JSON numbers. Loading a pickled model can run code; loading this cannot. No other model type was compared, so a stronger one may exist.
 - **No date or month goes in.** With one year of history, a model cannot tell a season from growth.
-- **Repeatable.** The same rows and settings give the same bytes. A test checks it.
+- **Repeatable.** The same rows and settings give the same bytes. A test checks it. The tuning and replay results made on a Windows laptop with Python 3.14 and on GitHub's Linux runner with Python 3.13 were identical files.
 
 Settings were picked by the lowest error with retraining every four weeks, from 2011-06-27 to 1 January 2012:
 

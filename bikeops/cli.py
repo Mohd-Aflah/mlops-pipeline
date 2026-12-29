@@ -118,7 +118,7 @@ def main(argv: list[str] | None = None) -> int:
     timing = command("speed", time_service, "time a running service")
     timing.add_argument("--port", type=int, default=8000)
     timing.add_argument("--requests", type=int, default=2000)
-    timing.add_argument("--image-bytes", type=int, help="size of the image it runs from, to save with it")
+    timing.add_argument("--image-bytes", type=int, help="unpacked size of its container, to save with it")
     command("export", export, "join the results into one file for the page")
     args = parser.parse_args(argv)
     try:

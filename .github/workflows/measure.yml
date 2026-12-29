@@ -15,9 +15,6 @@ jobs:
     timeout-minutes: 40
     permissions:
       contents: write
-    defaults:
-      run:
-        shell: bash
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,13 +24,13 @@ jobs:
           python-version: '3.13'
       - run: |
           pip install --only-binary :all: -r requirements.txt
-      - run: python -m bikeops.cli check 2>&1 | tee -a /tmp/log
-      - run: python -m bikeops.cli tune 2>&1 | tee -a /tmp/log
-      - run: python -m bikeops.cli replay 2>&1 | tee -a /tmp/log
-      - run: bash container-test.sh 2>&1 | tee -a /tmp/log
+      - run: python -m bikeops.cli check
+      - run: python -m bikeops.cli tune
+      - run: python -m bikeops.cli replay
+      - run: bash container-test.sh
       - name: Time the container on this runner
         run: |
-          size=$(docker image inspect bikeops-service --format '{{.Size}}')
+          size=$(docker export bikeops | wc -c)
           python -m bikeops.cli speed --image-bytes "$size"
       - name: Save the results
         run: |
@@ -43,12 +40,6 @@ jobs:
           git diff --cached --quiet || git commit -m "Save the latest measurements"
           git pull --rebase origin main
           git push
-      - if: failure()
-        run: |
-          git config user.name "Mohammed Aflah"
-          git config user.email "mohdaflah77@gmail.com"
-          git checkout --orphan ci-log && git rm -rfq . && tail -100 /tmp/log > log.txt
-          git add log.txt && git commit -m "Log" && git push origin ci-log
   publish:
     needs: measure
     permissions:

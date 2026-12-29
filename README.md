@@ -4,7 +4,7 @@ The full life of a production model, on two years of real bike rentals: checked 
 
 ![MLOps Pipeline screenshot](docs/screenshot.png)
 
-**Live demo:** https://mohd-aflah.github.io/mlops-pipeline/
+**Live demo:** https://mlops.aflah.xyz/
 
 ## Features
 
@@ -17,7 +17,7 @@ The full life of a production model, on two years of real bike rentals: checked 
 
 ## Run it
 
-The [live demo](https://mohd-aflah.github.io/mlops-pipeline/) shows the saved results. You need Python 3.12 or newer. The first command downloads 0.3 MB:
+The [live demo](https://mlops.aflah.xyz/) shows the saved results. You need Python 3.12 or newer. The first command downloads 0.3 MB:
 
 ```bash
 pip install -e .
@@ -69,6 +69,13 @@ cd web && npm install && npm run dev
 | Thermometer stuck at 5 °C | 1 week | 37 of 37 |
 
 A common alarm on the inputs (PSI above 0.2 on the weather) would have rung in 52 of 52 weeks, because seasons change.
+
+**The service.** The container holds 92 MB unpacked. Timed on the GitHub runner that built it (INTEL(R) XEON(R) PLATINUM 8573C), with the caller on the same machine:
+
+| Callers at once | Forecasts asked | Half within | 95% within | 99% within | Per second |
+|---|---|---|---|---|---|
+| 1 | 2,000 | 2.2 ms | 2.7 ms | 3.0 ms | 434 |
+| 8 | 2,000 | 19.8 ms | 24.8 ms | 27.3 ms | 402 |
 
 ## Test it
 

@@ -34,10 +34,11 @@ export function Machine({ report: { data, speed, tuning } }: { report: Report })
         </li>
       </ol>
       <p>
-        The service runs in a {count(speed.image_bytes / 1e6)} MB container that is built, attacked with a damaged model
-        and rolled back on every push. On a free GitHub runner ({speed.processor}), half of {count(alone.requests)}{' '}
-        forecasts came back within {alone.p50_ms.toFixed(1)} ms and 95% within {alone.p95_ms.toFixed(1)} ms, asked one
-        at a time. With {busy.callers} callers at once, 95% came back within {busy.p95_ms.toFixed(1)} ms.
+        The service runs in a container ({count(speed.image_bytes / 1e6)} MB unpacked) that is built, given a damaged
+        model and rolled back on every push. On a free GitHub runner ({speed.processor}), half of{' '}
+        {count(alone.requests)} forecasts came back within {alone.p50_ms.toFixed(1)} ms and 95% within{' '}
+        {alone.p95_ms.toFixed(1)} ms, asked one at a time. With {busy.callers} callers at once, 95% came back within{' '}
+        {busy.p95_ms.toFixed(1)} ms.
       </p>
     </section>
   );
