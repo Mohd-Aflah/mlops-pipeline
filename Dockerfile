@@ -7,7 +7,8 @@ ENV OPENBLAS_NUM_THREADS=1
 
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir --only-binary :all: -r requirements.txt && useradd --uid 10001 --no-create-home app
+RUN pip install --no-cache-dir --only-binary :all: --require-hashes -r requirements.txt \
+  && useradd --uid 10001 --no-create-home app
 COPY bikeops bikeops
 
 USER app

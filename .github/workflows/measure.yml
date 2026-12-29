@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: |
-          pip install --only-binary :all: -r requirements.txt
+          pip install --only-binary :all: --require-hashes -r requirements.txt
       - run: python -m bikeops.cli check
       - run: python -m bikeops.cli tune
       - run: python -m bikeops.cli replay
