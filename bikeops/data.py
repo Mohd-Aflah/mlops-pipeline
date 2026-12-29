@@ -141,7 +141,9 @@ def check(raw: pd.DataFrame, table: pd.DataFrame) -> list[Check]:
     checks.append(Check("No missing hours", not lost.any(), found, warning=True))
     dry = int(table["humidity"].isna().sum())
     checks.append(
-        Check("Humidity sensor working", dry == 0, f"{dry} hours of zero, set to missing", warning=True)
+        Check(
+            "Humidity sensor working", dry == 0, f"{dry} hours of zero humidity, set to missing", warning=True
+        )
     )
     return checks
 

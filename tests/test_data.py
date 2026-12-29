@@ -70,6 +70,6 @@ def test_small_gaps_and_a_dead_sensor_are_warnings(load, raw):
     warned = {c.name: c.found for c in checks if not c.passed}
     assert warned == {
         "No missing hours": "5 hours missing, at most 5 in one week",
-        "Humidity sensor working": "3 hours of zero, set to missing",
+        "Humidity sensor working": "3 hours of zero humidity, set to missing",
     }
     assert table["humidity"].isna().sum() == 3
