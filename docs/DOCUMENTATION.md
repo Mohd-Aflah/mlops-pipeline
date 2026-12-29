@@ -29,7 +29,7 @@
 | Weekdays agree with the dates | 0 disagree | Stop |
 | No week with a broken feed | 164 hours missing, at most 36 in one week | Stop |
 | No missing hours | 164 hours missing, at most 36 in one week | Warning |
-| Humidity sensor working | 22 hours of zero, set to missing | Warning |
+| Humidity sensor working | 22 hours of zero humidity, set to missing | Warning |
 
 - The columns `casual` and `registered` add up to the answer. They are never read.
 - 165 hours have no record, 164 of them in full weeks. They are left out, not filled in. Most fall at night or during storms, such as Hurricane Sandy in October 2012, when 36 hours are missing.

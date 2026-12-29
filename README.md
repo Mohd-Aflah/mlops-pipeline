@@ -70,12 +70,12 @@ cd web && npm install && npm run dev
 
 A common alarm on the inputs (PSI above 0.2 on the weather) would have rung in 52 of 52 weeks, because seasons change.
 
-**The service.** The container holds 92 MB unpacked. Timed on the GitHub runner that built it (INTEL(R) XEON(R) PLATINUM 8573C), with the caller on the same machine:
+**The service.** The container holds 289 MB unpacked. Timed on the GitHub runner that built it (AMD EPYC 9V74 80-Core Processor), with the caller on the same machine:
 
 | Callers at once | Forecasts asked | Half within | 95% within | 99% within | Per second |
 |---|---|---|---|---|---|
-| 1 | 2,000 | 2.2 ms | 2.7 ms | 3.0 ms | 434 |
-| 8 | 2,000 | 19.8 ms | 24.8 ms | 27.3 ms | 402 |
+| 1 | 2,000 | 1.8 ms | 2.1 ms | 2.6 ms | 547 |
+| 8 | 2,000 | 15.9 ms | 19.9 ms | 22.9 ms | 499 |
 
 ## Test it
 
