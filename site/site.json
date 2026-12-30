@@ -4,6 +4,7 @@
   "url": "https://mlops.aflah.xyz/",
   "repo": "https://github.com/Mohd-Aflah/mlops-pipeline",
   "hue": 155,
+  "theme": "dark",
   "note": "These are saved results. The replay uses real rental records from 2011 and 2012, and the weather that really came.",
   "packages": "web",
   "out": "web/public",

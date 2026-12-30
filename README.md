@@ -129,7 +129,7 @@ The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATIO
 
 ## Credits
 
-- Typeface [Public Sans](https://github.com/uswds/public-sans), SIL Open Font Licence, and icons from [Phosphor](https://phosphoricons.com), MIT
+- Typefaces: see `web/public/kit/FONTS.md`. Icons: [Phosphor](https://phosphoricons.com), MIT Licence
 - [Bike Sharing](https://doi.org/10.24432/C5W894) by Hadi Fanaee-T, UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), from Capital Bikeshare records. Changed as described in the documentation. Introduced in Fanaee-T and Gama, [Event labeling combining ensemble detectors and background knowledge](https://doi.org/10.1007/s13748-013-0040-3), 2013
 - [NumPy](https://numpy.org), [pandas](https://pandas.pydata.org), [FastAPI](https://fastapi.tiangolo.com), [Prometheus client](https://github.com/prometheus/client_python) and [React](https://react.dev)
 
