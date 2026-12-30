@@ -4,7 +4,7 @@ The full life of a production model, on two years of real bike rentals: checked 
 
 ![The year 2012 week by week, with the live version and the alarms](docs/pictures/replay.png)
 
-**Live:** https://mlops.aflah.xyz/ · **Documentation:** https://mlops.aflah.xyz/documentation/
+**Live:** https://mlops.aflah.xyz/ · **Documentation:** https://mlops.aflah.xyz/documentation/ · **Paper:** [docs/PAPER.md](docs/PAPER.md)
 
 | Six policies compared, dark theme | Every version with its test and decision | Documentation in the site |
 |---|---|---|
@@ -123,6 +123,7 @@ GitHub also builds the container on every push, starts it, and gives it a damage
 | [Results](https://mlops.aflah.xyz/documentation/results/) | Every policy over 52 weeks, the alarm test and the speed of the service. |
 | [Code and tests](https://mlops.aflah.xyz/documentation/code/) | Where everything is and how to test it. |
 | [Limits and licence](https://mlops.aflah.xyz/documentation/limits/) | What the results do not show, and whose data and work is used. |
+| [Research paper](https://mlops.aflah.xyz/documentation/paper/) | Question, method, data, results, failures and references. |
 
 The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
 

@@ -32,6 +32,7 @@
     { "slug": "registry", "title": "Registry and alarm", "lead": "When a new version goes live, how to go back, and what makes the alarm ring.", "parts": [["docs/DOCUMENTATION.md", "The registry"], ["docs/DOCUMENTATION.md", "The alarm"]] },
     { "slug": "results", "title": "Results", "lead": "Every policy over 52 weeks, the alarm test and the speed of the service.", "parts": [["README.md", "Results"], ["docs/DOCUMENTATION.md", "How the replay stays honest"]] },
     { "slug": "code", "title": "Code and tests", "lead": "Where everything is and how to test it.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"]] },
+    { "slug": "paper", "title": "Research paper", "lead": "Which parts of an MLOps pipeline earned their place? A week-by-week replay of 2012.", "parts": [["docs/PAPER.md", null], ["docs/PAPER.md", "Abstract"], ["docs/PAPER.md", "Introduction"], ["docs/PAPER.md", "Related work"], ["docs/PAPER.md", "Data"], ["docs/PAPER.md", "Method"], ["docs/PAPER.md", "Experiments"], ["docs/PAPER.md", "Results"], ["docs/PAPER.md", "Discussion"], ["docs/PAPER.md", "Limits"], ["docs/PAPER.md", "Ethics and safe use"], ["docs/PAPER.md", "Reproducing this work"], ["docs/PAPER.md", "References"]] },
     { "slug": "limits", "title": "Limits and licence", "lead": "What the results do not show, and whose data and work is used.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
   ]
 }

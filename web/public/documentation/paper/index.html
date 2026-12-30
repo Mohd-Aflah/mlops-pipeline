@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" style="--h:155">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research paper | MLOps Pipeline</title>
+<meta name="description" content="Which parts of an MLOps pipeline earned their place? A week-by-week replay of 2012.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://mlops.aflah.xyz/documentation/paper/">
+<meta property="og:title" content="Research paper | MLOps Pipeline"><meta property="og:description" content="Which parts of an MLOps pipeline earned their place? A week-by-week replay of 2012."><meta property="og:image" content="https://mlops.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../kit/kit.js"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> MLOps Pipeline</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> MLOps Pipeline</a>
+  <nav aria-label="Main">
+    <div><p>The year 2012</p><a href="../../" data-for="replay"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0v94.37L90.73,98a8,8,0,0,1,10.07-.38l58.81,44.11L218.73,90a8,8,0,1,1,10.54,12l-64,56a8,8,0,0,1-10.07.38L96.39,114.29,40,163.63V200H224A8,8,0,0,1,232,208Z"/></svg> Replay</a><a href="../../#policies" data-for="policies"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z"/></svg> Policies compared</a></div>
+    <div><p>Operation</p><a href="../../#alarm" data-for="alarm"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></svg> Alarm test</a><a href="../../#registry" data-for="registry"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z"/></svg> Model registry</a><a href="../../#pipeline" data-for="pipeline"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z"/></svg> Pipeline</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/mlops-pipeline"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>These are saved results. The replay uses real rental records from 2011 and 2012, and the weather that really came.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../data/">Data and model</a><a href="../registry/">Registry and alarm</a><a href="../results/">Results</a><a href="../code/">Code and tests</a><a href="../paper/" aria-current="page">Research paper</a><a href="../limits/">Limits and licence</a></aside>
+<article class="prose">
+<h1>Research paper</h1>
+<p class="lead">Which parts of an MLOps pipeline earned their place? A week-by-week replay of 2012.</p>
+<p>Mohammed Aflah, 2026. Technical report, not peer reviewed.</p>
+
+<h2 id="abstract">Abstract</h2>
+<p>Guides to machine learning operations recommend retraining, drift alarms, tests before release and rollback, but they rarely measure what each part brings. This report builds a complete small pipeline for hourly bike rentals in Washington, D.C. and replays the year 2012 week by week under six policies. All settings were chosen on 2011. A model that was never retrained had an error of 32.8% of all rentals, against 17.3% with retraining every four weeks. An alarm that triggered retraining did no better than the calendar (17.9%). The cheapest policy, the old model with its total corrected by the last four weeks, was as good as retraining (17.1%). Testing each new version before release refused 4 of 12 versions and brought no measurable gain. With known changes injected, the alarm found most of them within two weeks and gave 2 false alarms in 52 weeks. A usual input drift score would have rung in every week. The study covers one city and one year, so the ranking may differ elsewhere.</p>
+
+<h2 id="introduction">Introduction</h2>
+<p>A forecast model in use goes stale when the world changes. The usual answers are to retrain on a calendar, to retrain when a monitor rings, to test a new version against the old one, and to keep a way back. Each of these costs work. This project asks which of them were worth it on one real data stream.</p>
+<p>The questions are:</p>
+<ol>
+<li>How much does a model lose when nobody touches it?</li>
+<li>Does an alarm beat a fixed calendar?</li>
+<li>Does a test before release lower the error?</li>
+<li>How good is the alarm itself: how often does it ring for nothing, and how late is it?</li>
+</ol>
+<p>The model and the monitoring ideas are standard. What is different is that every policy runs through the same code as the weekly job, on the same weeks, with ranges for the differences, and that very simple policies are included. The alarm is also measured on models that cannot be stale, so a false alarm has a clear meaning.</p>
+
+<h2 id="related-work">Related work</h2>
+<p>Sculley et al. described how the model is a small part of a real system and how the parts around it create debt [1]. Breck et al. turned such experience into a list of tests for readiness [2]. Kreuzberger et al. define the roles and parts of MLOps [3], and Paleyes et al. collect problems reported from real deployments [4].</p>
+<p>Gama et al. survey ways to adapt to concept drift, including methods that watch the error of the model [5]. Lu et al. give a later review [6]. Rabanser et al. compare methods that look for a shift in the data [7]. The alarm in this project watches the errors, and a score on the inputs is measured beside it.</p>
+<p>The data were introduced by Fanaee-T and Gama for detecting events [8].</p>
+
+<h2 id="data">Data</h2>
+<div class="scroll"><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Source</td><td>Bike Sharing, UCI Machine Learning Repository [9], from Capital Bikeshare records</td></tr><tr><td>Licence</td><td>CC BY 4.0</td></tr><tr><td>Period</td><td>2011 and 2012, hourly, with the weather</td></tr><tr><td>Hours</td><td>17,379</td></tr><tr><td>Settings chosen on</td><td>2011</td></tr><tr><td>Replay</td><td>2 January to 30 December 2012: 52 weeks, 8,686 hours, 2,044,553 rentals</td></tr></tbody></table></div>
+<p>The file is refused unless its SHA-256 hash matches. Eight checks run before training. Six can stop the pipeline. Two only warn, and both did: 164 hours are missing in full weeks, and 22 hours have a humidity of zero, which is set to missing.</p>
+<p>The columns <code>casual</code> and <code>registered</code> add up to the answer and are never read.</p>
+
+<h2 id="method">Method</h2>
+<p><strong>Model.</strong> A Poisson regression [10] with 256 inputs x: hour of the week, hour on working days and days off, holiday, weather, temperature by part of the day, humidity and wind. The expected number of rentals is exp(w . x). No date or month is given, because with one year of history a model cannot tell a season from growth.</p>
+<p>The weights minimise</p>
+<pre><code>sum over hours of a_t * ( exp(w . x_t) - y_t * (w . x_t) ) + (r / 2) * |w|^2
+a_t = 0.5 ^ (age of the week / h), scaled so that sum of a_t * y_t = 1
+</code></pre>
+<p>where r is the shrinkage (the constant input is left out of it) and h is the half-life in weeks. Newton steps in NumPy find the solution. The weights are rounded to six digits and saved as plain JSON, so the same rows give the same file.</p>
+<p><strong>Choice of settings.</strong> 24 combinations of half-life, shrinkage and test length were compared by the error of four-weekly retraining on 27 June 2011 to 1 January 2012. The best had a half-life of 4 weeks, a shrinkage of 0.00001 and one test week, with an error of 18.4%.</p>
+<p><strong>Release test.</strong> A new version is trained on everything except the newest finished week. The new and the live version then forecast that week. The new one goes live only if its error is at least 2% lower than the live one&#39;s, in relative terms.</p>
+<p><strong>Alarm.</strong> It looks at the last two finished weeks of the live version and rings when</p>
+<pre><code>| rentals / forecast - 1 | &gt; 13%   or   sum of |errors| / rentals &gt; 28%
+</code></pre>
+<p>Both limits were chosen on 2011: among all limits with at most one false alarm in 52 weeks, these found injected changes soonest.</p>
+<p><strong>Policies.</strong></p>
+<ul>
+<li>Never retrain.</li>
+<li>Never retrain, but multiply the forecast by (rentals / forecast) of the last four weeks.</li>
+<li>Retrain every four weeks, with the release test.</li>
+<li>Retrain every four weeks, without the release test.</li>
+<li>Retrain when the alarm rings, with the release test.</li>
+<li>No model: copy the same hour of the week before.</li>
+</ul>
+
+<h2 id="experiments">Experiments</h2>
+<p><strong>Replay.</strong> Each Monday the policy sees only finished weeks. A test in the repository changes all later weeks and checks that no earlier forecast or decision moves.</p>
+<p><strong>Error.</strong> All absolute misses divided by all rentals (WAPE).</p>
+<p><strong>Uncertainty.</strong> Neighbouring weeks are alike. The 95% ranges therefore draw runs of four weeks, 10,000 times, in the manner of a block bootstrap [11]. Differences between two policies use the same drawn weeks.</p>
+<p><strong>Weather.</strong> The replay uses the weather that really came, which a real forecast would not know. All policies were therefore run a second time with every weather value fixed.</p>
+<p><strong>The alarm alone.</strong> Each week of 2012 is forecast by a model trained on the weeks on both sides of it. Such a model is never stale, so each alarm is false. Then six known changes are injected, each from 37 different starting weeks, and the wait is counted.</p>
+<p><strong>Input drift score.</strong> The population stability index (PSI) of temperature, humidity and wind is computed for the last four weeks against 2011, with the common limit of 0.2.</p>
+
+<h2 id="results">Results</h2>
+<p><strong>Policies on 52 weeks of 2012</strong></p>
+<div class="scroll"><table><thead><tr><th>Policy</th><th>Error</th><th>95% range</th><th>Versions trained, live</th><th>Error without weather</th></tr></thead><tbody><tr><td>Never retrain</td><td>32.8%</td><td>29.6 to 35.6%</td><td>none</td><td>46.6%</td></tr><tr><td>Copy last week, no model</td><td>25.7%</td><td>22.3 to 30.1%</td><td>none</td><td>25.7%</td></tr><tr><td>Retrain when the alarm rings</td><td>17.9%</td><td>15.9 to 20.6%</td><td>10, 8</td><td>26.0%</td></tr><tr><td>Retrain every four weeks</td><td>17.3%</td><td>15.1 to 20.1%</td><td>12, 8</td><td>26.7%</td></tr><tr><td>Never retrain, correct the total</td><td>17.1%</td><td>15.5 to 19.3%</td><td>none</td><td>23.1%</td></tr><tr><td>Retrain every four weeks, no release test</td><td>16.9%</td><td>14.5 to 19.9%</td><td>12, 12</td><td>25.2%</td></tr></tbody></table></div>
+<p><span class="" style="display:block"><img src="../img/policies-dark.png" alt="Six policies compared, as the site shows them" loading="lazy"></span></p>
+<p><strong>Differences, in points of error</strong></p>
+<div class="scroll"><table><thead><tr><th>Comparison</th><th>Difference</th><th>95% range</th></tr></thead><tbody><tr><td>Never retrain, minus every four weeks</td><td>15.5</td><td>10.9 to 19.3</td></tr><tr><td>Never retrain, minus copy last week</td><td>7.1</td><td>0.8 to 12.0</td></tr><tr><td>Alarm, minus every four weeks</td><td>0.7</td><td>-0.02 to 1.4</td></tr><tr><td>Corrected total, minus every four weeks</td><td>-0.2</td><td>-1.6 to 1.2</td></tr><tr><td>With release test, minus without</td><td>0.4</td><td>-0.2 to 0.9</td></tr></tbody></table></div>
+<p><strong>The alarm.</strong> 2 false alarms in 52 weeks. On injected changes:</p>
+<div class="scroll"><table><thead><tr><th>Injected change</th><th>Median wait</th><th>Found within 4 weeks</th></tr></thead><tbody><tr><td>Demand up 30%</td><td>1 week</td><td>37 of 37</td></tr><tr><td>Demand up 15%</td><td>2 weeks</td><td>33 of 37</td></tr><tr><td>Demand down 15%</td><td>2 weeks</td><td>34 of 37</td></tr><tr><td>Demand down 30%</td><td>1 week</td><td>37 of 37</td></tr><tr><td>Clock one hour late</td><td>2 weeks</td><td>37 of 37</td></tr><tr><td>Thermometer stuck at 5 degrees</td><td>1 week</td><td>37 of 37</td></tr></tbody></table></div>
+<p>The input drift score was above 0.2 in 52 of 52 weeks.</p>
+<p><strong>The service.</strong> The container measures 289 MB unpacked. With one caller on the same machine, half of 2,000 forecasts came within 1.8 ms and 99% within 2.6 ms.</p>
+
+<h2 id="discussion">Discussion</h2>
+<p>The large effect is simple: a model left alone was worse than no model at all. It had learned the demand of 2011, and demand grew.</p>
+<p>The fix, however, did not have to be retraining. Scaling the old forecasts by their recent error in total did as well. So most of what went stale was the size of demand and not its pattern over the week. Someone who had compared only &quot;retrain&quot; and &quot;do not retrain&quot; would have missed this.</p>
+<p>The alarm leans towards being worse than the calendar, but the range includes zero. In a year of steady growth, a calendar is hard to beat. An alarm should pay off when a sudden break comes between two dates, and 2012 had none of that kind. The injected changes show that the alarm would then react in one or two weeks.</p>
+<p>The release test looks useless in the average error. It is insurance. No bad version was built in 2012, so there was nothing to insure against. The replay cannot say what it is worth in a year with a broken feed.</p>
+<p>The PSI result is a warning about monitoring inputs. Weather changes with the seasons, so the score rang all the time, and told nothing about the model.</p>
+<p>Without weather, four-weekly retraining and copying last week cannot be told apart (1.0 points, -1.9 to 4.3). Much of the advantage of the model therefore rests on knowing the weather, and a real system would lie between the two error columns.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>One city and one year of replay, with steady growth.</li>
+<li>The weather that really came was used. A run with real weather forecasts was not possible with these data.</li>
+<li>Only one type of model was used, so a stronger one may exist.</li>
+<li>In the last week of the year, at Christmas, the misses were larger than all rentals for every policy except the untouched model, whose low forecasts happened to fit.</li>
+<li>Rental counts are assumed complete each Monday. Late data were not tested.</li>
+<li>The rate of false alarms rests on 52 weeks and is uncertain.</li>
+<li>The 2% margin of the release test was set by judgement before the replay.</li>
+<li>The service was timed on one machine and has never run in production.</li>
+</ul>
+
+<h2 id="ethics-and-safe-use">Ethics and safe use</h2>
+<p>The data hold hourly counts and no riders, so no person can be recognised. The error of a rental forecast has small consequences, but the pipeline is meant as a pattern, and in a field with higher stakes the release test should not be dropped because of the result above.</p>
+<p>Each version carries a card with its data hash, code commit, settings and scores, so a forecast can be traced to its origin. The hashes find damage and mix-ups. They do not stop someone who can write to the registry.</p>
+
+<h2 id="reproducing-this-work">Reproducing this work</h2>
+<p>With Python 3.12 or newer:</p>
+<pre><code>pip install -e .
+bikeops check
+bikeops tune
+bikeops replay
+pytest
+</code></pre>
+<p>The download is 0.3 MB. The workflow <code>.github/workflows/measure.yml</code> repeats the same steps with pinned packages and stores <code>results/tuning.json</code>, <code>results/replay.json</code> and <code>results/speed.json</code>, from which every number here is taken. According to the documentation, a Windows laptop with Python 3.14 and the Linux runner with Python 3.13 gave identical files for tuning and replay.</p>
+<p>The trained versions themselves are not stored. The commands <code>bikeops run --week 2012-01-02</code> and the following weeks build them again.</p>
+
+<h2 id="references">References</h2>
+<ol>
+<li>D. Sculley, G. Holt, D. Golovin, E. Davydov, T. Phillips, D. Ebner, V. Chaudhary, M. Young, J.-F. Crespo, D. Dennison. Hidden Technical Debt in Machine Learning Systems. Advances in Neural Information Processing Systems 28, 2503-2511, 2015. <a href="https://papers.nips.cc/paper/5656-hidden-technical-debt-in-machine-learning-systems.pdf">https://papers.nips.cc/paper/5656-hidden-technical-debt-in-machine-learning-systems.pdf</a></li>
+<li>E. Breck, S. Cai, E. Nielsen, M. Salib, D. Sculley. The ML test score: A rubric for ML production readiness and technical debt reduction. IEEE International Conference on Big Data, 1123-1132, 2017. <a href="https://doi.org/10.1109/BigData.2017.8258038">https://doi.org/10.1109/BigData.2017.8258038</a></li>
+<li>D. Kreuzberger, N. Kühl, S. Hirschl. Machine Learning Operations (MLOps): Overview, Definition, and Architecture. IEEE Access 11, 31866-31879, 2023. <a href="https://doi.org/10.1109/ACCESS.2023.3262138">https://doi.org/10.1109/ACCESS.2023.3262138</a></li>
+<li>A. Paleyes, R.-G. Urma, N. D. Lawrence. Challenges in Deploying Machine Learning: A Survey of Case Studies. ACM Computing Surveys 55(6), 1-29, 2022. <a href="https://doi.org/10.1145/3533378">https://doi.org/10.1145/3533378</a></li>
+<li>J. Gama, I. Žliobaitė, A. Bifet, M. Pechenizkiy, A. Bouchachia. A survey on concept drift adaptation. ACM Computing Surveys 46(4), 1-37, 2014. <a href="https://doi.org/10.1145/2523813">https://doi.org/10.1145/2523813</a></li>
+<li>J. Lu, A. Liu, F. Dong, F. Gu, J. Gama, G. Zhang. Learning under Concept Drift: A Review. IEEE Transactions on Knowledge and Data Engineering, 2018. <a href="https://doi.org/10.1109/TKDE.2018.2876857">https://doi.org/10.1109/TKDE.2018.2876857</a></li>
+<li>S. Rabanser, S. Günnemann, Z. C. Lipton. Failing Loudly: An Empirical Study of Methods for Detecting Dataset Shift. 2018. <a href="https://arxiv.org/abs/1810.11953">https://arxiv.org/abs/1810.11953</a></li>
+<li>H. Fanaee-T, J. Gama. Event labeling combining ensemble detectors and background knowledge. Progress in Artificial Intelligence 2, 113-127, 2013. <a href="https://doi.org/10.1007/s13748-013-0040-3">https://doi.org/10.1007/s13748-013-0040-3</a></li>
+<li>H. Fanaee-T. Bike Sharing. UCI Machine Learning Repository, 2013. <a href="https://doi.org/10.24432/C5W894">https://doi.org/10.24432/C5W894</a></li>
+<li>J. A. Nelder, R. W. M. Wedderburn. Generalized Linear Models. Journal of the Royal Statistical Society, Series A 135(3), 370, 1972. <a href="https://doi.org/10.2307/2344614">https://doi.org/10.2307/2344614</a></li>
+<li>H. R. Künsch. The Jackknife and the Bootstrap for General Stationary Observations. The Annals of Statistics 17(3), 1217-1241, 1989. <a href="https://doi.org/10.1214/aos/1176347265">https://doi.org/10.1214/aos/1176347265</a></li>
+</ol>
+
+<p class="next"><a href="../code/">Back: Code and tests</a><a href="../limits/">Next: Limits and licence</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

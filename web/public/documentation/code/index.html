@@ -30,12 +30,12 @@
 </div>
 <main id="main" tabindex="-1">
 <div class="docs">
-<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../data/">Data and model</a><a href="../registry/">Registry and alarm</a><a href="../results/">Results</a><a href="../code/" aria-current="page">Code and tests</a><a href="../limits/">Limits and licence</a></aside>
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../data/">Data and model</a><a href="../registry/">Registry and alarm</a><a href="../results/">Results</a><a href="../code/" aria-current="page">Code and tests</a><a href="../paper/">Research paper</a><a href="../limits/">Limits and licence</a></aside>
 <article class="prose">
 <h1>Code and tests</h1>
 <p class="lead">Where everything is and how to test it.</p>
 <h2 id="files">Files</h2>
-<div class="scroll"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>bikeops/data.py</code></td><td>Downloads the data, checks its hash and contents, and stops the pipeline when a check fails</td></tr><tr><td><code>bikeops/model.py</code></td><td>The model and its inputs, shared by training and the service</td></tr><tr><td><code>bikeops/registry.py</code></td><td>Saves, promotes and rolls back versions</td></tr><tr><td><code>bikeops/alarm.py</code></td><td>The alarm, and the input shift score it is compared with</td></tr><tr><td><code>bikeops/pipeline.py</code></td><td>One Monday&#39;s work: watch, retrain, test, promote</td></tr><tr><td><code>bikeops/replay.py</code></td><td>Replays 2012 for every policy, and chooses the settings on 2011</td></tr><tr><td><code>bikeops/study.py</code></td><td>Measures false alarms and waits</td></tr><tr><td><code>bikeops/scores.py</code></td><td>The error and its 95% range</td></tr><tr><td><code>bikeops/api.py</code>, <code>bikeops/speed.py</code>, <code>bikeops/cli.py</code></td><td>The service, its timing and the command line</td></tr><tr><td><code>Dockerfile</code>, <code>container-test.sh</code></td><td>The image, and the test that tries to break it</td></tr><tr><td><code>results/</code></td><td>Measured results, written by the Measure workflow</td></tr><tr><td><code>web/</code></td><td>The page, which shows the saved results</td></tr><tr><td><code>site/</code></td><td>The menu, the page settings and the builder of the documentation pages</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>bikeops/data.py</code></td><td>Downloads the data, checks its hash and contents, and stops the pipeline when a check fails</td></tr><tr><td><code>bikeops/model.py</code></td><td>The model and its inputs, shared by training and the service</td></tr><tr><td><code>bikeops/registry.py</code></td><td>Saves, promotes and rolls back versions</td></tr><tr><td><code>bikeops/alarm.py</code></td><td>The alarm, and the input shift score it is compared with</td></tr><tr><td><code>bikeops/pipeline.py</code></td><td>One Monday&#39;s work: watch, retrain, test, promote</td></tr><tr><td><code>bikeops/replay.py</code></td><td>Replays 2012 for every policy, and chooses the settings on 2011</td></tr><tr><td><code>bikeops/study.py</code></td><td>Measures false alarms and waits</td></tr><tr><td><code>bikeops/scores.py</code></td><td>The error and its 95% range</td></tr><tr><td><code>bikeops/api.py</code>, <code>bikeops/speed.py</code>, <code>bikeops/cli.py</code></td><td>The service, its timing and the command line</td></tr><tr><td><code>Dockerfile</code>, <code>container-test.sh</code></td><td>The image, and the test that tries to break it</td></tr><tr><td><code>results/</code></td><td>Measured results, written by the Measure workflow</td></tr><tr><td><code>web/</code></td><td>The page, which shows the saved results</td></tr><tr><td><code>site/</code></td><td>The menu, the page settings and the builder of the documentation pages</td></tr><tr><td><code>docs/PAPER.md</code></td><td>The research paper: question, method, data, results, limits and references</td></tr></tbody></table></div>
 
 <h2 id="test-it">Test it</h2>
 <pre><code class="language-bash">pip install -e .[dev]
@@ -44,7 +44,7 @@ cd web &amp;&amp; npm install &amp;&amp; npm test
 </code></pre>
 <p>GitHub also builds the container on every push, starts it, and gives it a damaged model.</p>
 
-<p class="next"><a href="../results/">Back: Results</a><a href="../limits/">Next: Limits and licence</a></p>
+<p class="next"><a href="../results/">Back: Results</a><a href="../paper/">Next: Research paper</a></p>
 </article>
 </div>
 </main>

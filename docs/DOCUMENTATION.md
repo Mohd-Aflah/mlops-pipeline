@@ -17,6 +17,7 @@
 | `results/` | Measured results, written by the Measure workflow |
 | `web/` | The page, which shows the saved results |
 | `site/` | The menu, the page settings and the builder of the documentation pages |
+| `docs/PAPER.md` | The research paper: question, method, data, results, limits and references |
 
 ## Data
 
