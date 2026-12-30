@@ -8,3 +8,5 @@ data/
 registry/
 web/dist/
 web/public/report.json
+# The pages about the data and the registry belong to the site.
+!web/public/documentation/**

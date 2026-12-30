@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" style="--h:155">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registry and alarm | MLOps Pipeline</title>
+<meta name="description" content="When a new version goes live, how to go back, and what makes the alarm ring.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://mlops.aflah.xyz/documentation/registry/">
+<meta property="og:title" content="Registry and alarm | MLOps Pipeline"><meta property="og:description" content="When a new version goes live, how to go back, and what makes the alarm ring."><meta property="og:image" content="https://mlops.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../kit/kit.js"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> MLOps Pipeline</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> MLOps Pipeline</a>
+  <nav aria-label="Main">
+    <div><p>The year 2012</p><a href="../../" data-for="replay"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0v94.37L90.73,98a8,8,0,0,1,10.07-.38l58.81,44.11L218.73,90a8,8,0,1,1,10.54,12l-64,56a8,8,0,0,1-10.07.38L96.39,114.29,40,163.63V200H224A8,8,0,0,1,232,208Z"/></svg> Replay</a><a href="../../#policies" data-for="policies"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z"/></svg> Policies compared</a></div>
+    <div><p>Operation</p><a href="../../#alarm" data-for="alarm"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></svg> Alarm test</a><a href="../../#registry" data-for="registry"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z"/></svg> Model registry</a><a href="../../#pipeline" data-for="pipeline"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z"/></svg> Pipeline</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/mlops-pipeline"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>These are saved results. The replay uses real rental records from 2011 and 2012, and the weather that really came.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../data/">Data and model</a><a href="../registry/" aria-current="page">Registry and alarm</a><a href="../results/">Results</a><a href="../code/">Code and tests</a><a href="../limits/">Limits and licence</a></aside>
+<article class="prose">
+<h1>Registry and alarm</h1>
+<p class="lead">When a new version goes live, how to go back, and what makes the alarm ring.</p>
+<h2 id="the-registry">The registry</h2>
+<pre><code>registry/
+  live.json                 the line of promoted versions, and a log of every decision
+  versions/0003/model.json  the weights
+  versions/0003/card.json   where it came from
+</code></pre>
+<p>A card holds the weeks trained on, the data hash, the code commit, the settings, the test scores, the range of weather seen, and the hash of the model file. The hash is checked before every load.</p>
+<p><strong>Promotion rule.</strong> A new version is trained on everything except the newest week, then both versions forecast that week, which neither has seen. The new one must cut the live one&#39;s error by at least 2%. The file that was tested is the file that ships. Refused versions are kept for the record. The 2% was set by judgement before 2012 was replayed.</p>
+<p><strong>Rollback.</strong> <code>bikeops rollback</code> returns to the version that was live before. It checks that version&#39;s hash first, and changes nothing if the file is bad.</p>
+<p>A hash finds damage and mix-ups. It does not stop someone who can write to the registry, because they could change the card too.</p>
+
+<h2 id="the-alarm">The alarm</h2>
+<p>It looks at the live version&#39;s last 2 finished weeks, together. It rings when total rentals are more than 13% away from the forecast total, or when misses pass 28% of rentals. The first limit finds growth. The second finds faults that move rentals between hours, such as a wrong clock.</p>
+<p>Both limits were chosen on 2011 only, on models that could not be stale. Of all limits with at most 1 false alarm in 52 weeks, these found injected changes soonest (missed changes count as 13 weeks):</p>
+<div class="scroll"><table><thead><tr><th>Weeks watched</th><th>Limit on the total</th><th>Limit on misses</th><th>Average wait in weeks</th></tr></thead><tbody><tr><td>1</td><td>25%</td><td>45%</td><td>4.98</td></tr><tr><td>2</td><td>13%</td><td>28%</td><td>1.89</td></tr><tr><td>3</td><td>13%</td><td>26%</td><td>2.39</td></tr><tr><td>4</td><td>9%</td><td>30%</td><td>2.46</td></tr></tbody></table></div>
+<p>After an alarm the policy retrains, and the promotion rule still applies. If the new version is refused, the alarm keeps ringing and it tries again a week later.</p>
+
+<p class="next"><a href="../data/">Back: Data and model</a><a href="../results/">Next: Results</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>
