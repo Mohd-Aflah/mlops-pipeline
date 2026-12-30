@@ -8,15 +8,10 @@ on:
 permissions: {}
 concurrency: pages
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.site.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,5 +30,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist
+  # A separate job, because in the same job GitHub sometimes looked for the upload before it was listed.
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.site.outputs.page_url }}
+    steps:
       - id: site
         uses: actions/deploy-pages@v4
