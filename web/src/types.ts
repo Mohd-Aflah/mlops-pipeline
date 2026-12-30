@@ -54,11 +54,25 @@ export interface Replay extends Compared {
 
 export interface Report {
   data: { hours: number; checks: { name: string; passed: boolean; found: string; warning: boolean }[] };
-  tuning: { chosen: { test_weeks: number; level: number; alarm: { weeks: number; level: number; error: number } } };
+  tuning: {
+    chosen: {
+      settings: { half_life: number | null; shrink: number };
+      test_weeks: number;
+      level: number;
+      alarm: { weeks: number; level: number; error: number };
+    };
+  };
   replay: Replay;
   speed: {
     processor: string;
     image_bytes: number;
-    results: { callers: number; requests: number; p50_ms: number; p95_ms: number; p99_ms: number }[];
+    results: {
+      callers: number;
+      requests: number;
+      per_second: number;
+      p50_ms: number;
+      p95_ms: number;
+      p99_ms: number;
+    }[];
   };
 }

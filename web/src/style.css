@@ -1,400 +1,157 @@
-/* Copyright (c) 2026 Mohammed Aflah. A city street: concrete, asphalt, road paint and green street signs. */
-:root {
-  --concrete: #e6e8e4;
-  --kerb: #b9beb8;
-  --asphalt: #42474b;
-  --paint: #f7f8f4;
-  --green: #00694b;
-  --yellow: #f5bd1f;
-  --red: #c4162a;
-  --ink: #1b2124;
-  --soft: #4a5357;
-}
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  background: var(--concrete);
-  color: var(--ink);
-  font:
-    1.0625rem/1.55 Overpass,
-    sans-serif;
-}
-header,
-section,
-footer {
-  max-width: 70rem;
-  margin: 0 auto;
-  padding: 0 1.25rem;
-}
-header {
+/* What only this site needs. The frame, colours and controls are in public/kit/kit.css.
+   Copyright (c) 2026 Mohammed Aflah. MIT Licence. */
+.controls {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-  gap: 0 3rem;
-  padding-top: 2.5rem;
+  grid-template-columns: 18rem minmax(0, 1fr) auto;
+  gap: 1rem 1.75rem;
+  align-items: end;
 }
-h1 {
-  max-width: 18ch;
-  margin: 0 0 1rem;
-  font-size: clamp(2.1rem, 6vw, 3.6rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+.controls input {
+  margin-block: 0.375rem;
 }
-p,
-.findings,
-.route {
-  max-width: 44rem;
+.play {
+  min-width: 5.25rem;
 }
-p {
-  margin: 0 0 1rem;
+.narrow {
+  max-width: 24rem;
 }
-section {
-  padding-top: 2.5rem;
-}
-header + main > section:first-child {
-  padding-top: 1rem;
-}
-
-/* A street name sign: green sheet, white inner line. */
-h2 {
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 0 1.1rem;
-  padding: 0.45rem 1.1rem 0.3rem;
-  border-radius: 5px;
-  outline: 2px solid var(--paint);
-  outline-offset: -5px;
-  background: var(--green);
-  color: var(--paint);
-  font-size: 1.5rem;
-  line-height: 1.3;
-}
-h3 {
-  margin: 0 0 0.5rem;
-  font-size: 1.25rem;
-}
-a {
-  color: var(--green);
-}
-:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
-}
-small {
-  color: var(--soft);
-  font-size: 0.9em;
-}
-
-/* The bike lane is the slider and the bicycle is its thumb. The other lanes follow below. */
-.road {
-  overflow: hidden;
-  margin: 0 -0.25rem;
-  border: solid var(--kerb);
-  border-width: 6px 0;
-}
-.road svg {
-  display: block;
-  background: var(--asphalt);
-  cursor: ew-resize;
-  touch-action: pan-y;
-}
-.road input {
-  display: block;
-  width: 100%;
-  height: 44px;
-  margin: 0;
-  border-bottom: 3px solid var(--paint);
-  background: linear-gradient(90deg, #ffffff73 50%, transparent 0) 0 50% / 36px 2px repeat-x var(--green);
-  cursor: ew-resize;
-  appearance: none;
-}
-.road input:focus-visible {
-  outline: 3px solid var(--yellow);
-  outline-offset: -3px;
-}
-.road input::-webkit-slider-thumb {
-  width: 44px;
-  height: 38px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--bicycle) center / 40px no-repeat var(--paint);
-  appearance: none;
-}
-.road input::-moz-range-thumb {
-  width: 44px;
-  height: 38px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--bicycle) center / 40px no-repeat var(--paint);
-}
-.road {
-  --bicycle: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 28' fill='none' stroke='%23c4162a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><g stroke='%231b2124'><circle cx='9' cy='19' r='6.5'/><circle cx='31' cy='19' r='6.5'/></g><path d='M9 19 14.500 9H26L19 19H9M14.500 9 19 19M31 19 25 5h4M12 6h5'/></svg>");
-}
-.road .divider {
-  stroke: var(--paint);
-  stroke-width: 2;
-  stroke-dasharray: 18 18;
-  opacity: 0.55;
-}
-.road .green {
-  fill: #0b5a44;
-}
-.road .bar {
-  fill: #cfd4d2;
-}
-.road .bar.chosen {
-  fill: #fff;
-}
-.road .sign {
-  fill: var(--yellow);
-}
-.road text {
-  fill: var(--paint);
-  font-weight: 700;
-}
-.road .name {
-  font-size: 15px;
-}
-.road .version {
-  font-size: 12px;
-}
-.road .here {
-  stroke: var(--paint);
-  stroke-width: 1.5;
-  opacity: 0.7;
-  pointer-events: none;
-}
-.months {
-  position: relative;
-  height: 1.6rem;
-  background: var(--kerb);
-  font-size: 0.875rem;
-  line-height: 1.8rem;
-}
-.months span {
-  position: absolute;
-  transform: translateX(-50%);
-}
-.key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.75rem;
-  margin: 0.75rem 0 1.75rem;
-  padding: 0;
-  font-size: 0.9375rem;
-  list-style: none;
-}
-.key i {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  margin-right: 0.35rem;
-  background: var(--asphalt);
-  vertical-align: -3px;
-}
-.key .k-bar {
-  border: solid var(--asphalt);
-  border-width: 3px 5px 0;
-  background: #cfd4d2;
-}
-.key .k-green {
-  background: linear-gradient(90deg, var(--asphalt) 50%, var(--green) 0);
-}
-.key .k-sign {
-  width: 12px;
-  height: 12px;
-  margin: 0 0.5rem 0 0.15rem;
-  background: var(--yellow);
-  outline: 1px solid var(--ink);
-  transform: rotate(45deg);
-  vertical-align: -1px;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-th,
-td {
-  padding: 0.6rem 1rem 0.5rem 0;
-  border-bottom: 1px solid var(--kerb);
-  text-align: left;
-  vertical-align: top;
-}
-thead th {
-  color: var(--soft);
-  font-size: 0.9375rem;
-  font-weight: 400;
-}
-td {
-  font-variant-numeric: tabular-nums;
+.source {
+  margin-top: 1.5rem;
 }
 .wide {
-  margin-bottom: 1.25rem;
-  overflow-x: auto;
+  min-width: 46rem;
 }
-
-/* Dock lights. The words beside them say the same. */
-.docks tbody th {
-  min-width: 15rem;
+.wide .chosen {
+  background: var(--brand-wash);
 }
-.docks td {
-  white-space: nowrap;
+.wide .chosen th {
+  padding-left: 0.6rem;
 }
-.docks .words {
-  width: 45%;
-  min-height: 3.2rem;
-  white-space: normal;
+.detail {
+  display: block;
 }
-.light {
-  display: inline-block;
-  width: 0.85rem;
-  height: 0.85rem;
-  margin-right: 0.6rem;
-  border: 2px solid var(--ink);
-  border-radius: 50%;
-  vertical-align: -1px;
+.thirds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.25rem;
 }
-.light.quiet {
-  background: #1fa36f;
+.steps,
+.findings {
+  display: grid;
+  gap: 0.6rem;
+  padding-left: 1.35rem;
+  max-width: 60rem;
 }
-.light.alarm {
-  background: var(--red);
+code {
+  font-family: var(--mono);
+  font-size: 0.875em;
 }
-.light.tried {
-  background: var(--yellow);
+figcaption {
+  font-weight: 600;
 }
-
-.year th[scope='row'] {
-  max-width: 15rem;
+.chart {
+  min-width: 0;
+  overflow: hidden;
 }
-.gauge-head {
-  min-width: 13rem;
+.chart svg {
+  display: block;
 }
-.gauge-head span + span {
-  float: right;
+.chart .pick {
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.chart text {
+  fill: var(--soft);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.grid {
+  stroke: var(--line);
+}
+.here {
+  stroke: var(--strong-line);
+  stroke-dasharray: 3 3;
+}
+.line polyline {
+  fill: none;
+  stroke: var(--strong-line);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.line.main polyline {
+  stroke: var(--brand);
+  stroke-width: 2.25;
+}
+.line.dashed polyline {
+  stroke-dasharray: 6 3;
+}
+.line circle {
+  fill: var(--strong-line);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.line.main circle {
+  fill: var(--brand);
+}
+.chart .line text,
+.chart .events .number {
+  fill: var(--ink);
+}
+.events .span {
+  fill: var(--brand-wash);
+}
+.events .rang {
+  fill: var(--bad);
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.scale {
+  display: flex;
+  justify-content: space-between;
+  min-width: 11rem;
 }
 .gauge {
   position: relative;
   display: block;
-  height: 1.5rem;
-  background: linear-gradient(var(--kerb), var(--kerb)) 0 50% / 100% 1px no-repeat;
+  height: 1.4rem;
+  min-width: 11rem;
+}
+.gauge::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  border-top: 1px solid var(--line);
 }
 .gauge i {
   position: absolute;
-  top: 0.35rem;
-  height: 0.8rem;
-  border: solid var(--ink);
-  border-width: 0 2px;
-  background: linear-gradient(var(--ink), var(--ink)) 0 50% / 100% 2px no-repeat;
+  top: calc(50% - 2px);
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bar-soft);
 }
 .gauge b {
   position: absolute;
-  top: 0.25rem;
-  width: 1rem;
-  height: 1rem;
-  margin-left: -0.5rem;
+  top: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
   border-radius: 50%;
-  background: var(--red);
+  background: var(--brand);
 }
-.findings {
-  margin: 0;
-  padding-left: 1.1rem;
-}
-.findings li,
-.route li {
-  margin-bottom: 0.75rem;
-}
-
-/* The weekly job as stops on a route. */
-.route {
-  margin: 0 0 1.5rem;
-  padding: 0;
-  counter-reset: stop;
-  list-style: none;
-}
-.route li {
-  position: relative;
-  margin: 0;
-  padding: 0 0 1rem 3rem;
-  counter-increment: stop;
-}
-.route li::before {
-  content: counter(stop);
-  position: absolute;
-  z-index: 1;
-  left: 0;
-  width: 1.9rem;
-  height: 1.9rem;
-  border-radius: 50%;
-  background: var(--green);
-  color: var(--paint);
-  font-weight: 700;
-  line-height: 2.05rem;
-  text-align: center;
-}
-.route li:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(0.95rem - 3px);
-  width: 6px;
-  background: var(--green);
-}
-footer {
-  margin-top: 3rem;
-  padding-block: 1.5rem;
-  color: var(--soft);
-  font-size: 0.9375rem;
-}
-.notice {
-  padding: 2rem;
-}
-
-@media (max-width: 720px) {
-  /* The gauge repeats the numbers beside it, so a phone can do without. */
-  .year tr > :nth-child(3) {
-    display: none;
-  }
-  .year small {
-    display: block;
-    white-space: nowrap;
-  }
-  .wide {
-    font-size: 0.9375rem;
-  }
-  .wide th,
-  .wide td {
-    padding-right: 0.6rem;
-  }
-  .docks thead {
-    position: absolute;
-    clip-path: inset(50%);
-  }
-  .docks tr {
-    display: grid;
-    grid-template-columns: repeat(3, auto) 1fr;
-    padding: 0.6rem 0;
-    border-bottom: 1px solid var(--kerb);
-  }
-  .docks th,
-  .docks td {
-    padding: 0 1rem 0 0;
-    border: 0;
-  }
-  .docks tbody th,
-  .docks .words {
-    grid-column: 1 / -1;
-    width: auto;
-  }
-  .docks td[data-label]::before {
-    content: attr(data-label) ' ';
-    color: var(--soft);
-  }
-  .docks td[data-label='Live']::before {
-    content: none;
+@media (max-width: 70rem) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

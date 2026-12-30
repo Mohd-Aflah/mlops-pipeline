@@ -1,0 +1,37 @@
+{
+  "name": "MLOps Pipeline",
+  "description": "A bike rental forecast that is monitored, retrained, tested and rolled back, replayed through the 52 weeks of 2012 to measure which steps are worth it.",
+  "url": "https://mlops.aflah.xyz/",
+  "repo": "https://github.com/Mohd-Aflah/mlops-pipeline",
+  "hue": 155,
+  "note": "These are saved results. The replay uses real rental records from 2011 and 2012, and the weather that really came.",
+  "packages": "web",
+  "out": "web/public",
+  "index": "web/index.html",
+  "nav": [
+    {
+      "name": "The year 2012",
+      "items": [
+        { "label": "Replay", "icon": "line", "view": "replay" },
+        { "label": "Policies compared", "icon": "compare", "view": "policies" }
+      ]
+    },
+    {
+      "name": "Operation",
+      "items": [
+        { "label": "Alarm test", "icon": "warning", "view": "alarm" },
+        { "label": "Model registry", "icon": "box", "view": "registry" },
+        { "label": "Pipeline", "icon": "route", "view": "pipeline" }
+      ]
+    }
+  ],
+  "docs": [
+    { "slug": "overview", "title": "Overview", "lead": "What the pipeline does and how one week passes through it.", "parts": [["README.md", null], ["README.md", "Features"], ["README.md", "How it works"]] },
+    { "slug": "run", "title": "Run it", "lead": "Train the first version, start the forecast service and roll a version back.", "parts": [["README.md", "Run it"], ["docs/DOCUMENTATION.md", "The service"], ["docs/DOCUMENTATION.md", "The container"]] },
+    { "slug": "data", "title": "Data and model", "lead": "Where the records come from, how they are checked, and how the forecast is made.", "parts": [["docs/DOCUMENTATION.md", "Data"], ["docs/DOCUMENTATION.md", "The model"]] },
+    { "slug": "registry", "title": "Registry and alarm", "lead": "When a new version goes live, how to go back, and what makes the alarm ring.", "parts": [["docs/DOCUMENTATION.md", "The registry"], ["docs/DOCUMENTATION.md", "The alarm"]] },
+    { "slug": "results", "title": "Results", "lead": "Every policy over 52 weeks, the alarm test and the speed of the service.", "parts": [["README.md", "Results"], ["docs/DOCUMENTATION.md", "How the replay stays honest"]] },
+    { "slug": "code", "title": "Code and tests", "lead": "Where everything is and how to test it.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"]] },
+    { "slug": "limits", "title": "Limits and licence", "lead": "What the results do not show, and whose data and work is used.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
+  ]
+}

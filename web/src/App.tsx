@@ -1,14 +1,12 @@
 /** The page. Copyright (c) 2026 Mohammed Aflah. MIT Licence. */
-import { useEffect, useState } from 'react';
-import { Docks } from './Docks';
-import { Machine } from './Machine';
-import { AlarmTest, Year } from './Results';
-import { Key, Road } from './Road';
-import { percent } from './story';
+import { useEffect, useState, type ReactNode } from 'react';
+import { AlarmTest } from './AlarmTest';
+import { Head } from './Head';
+import { Pipeline } from './Pipeline';
+import { Policies } from './Policies';
+import { Registry } from './Registry';
+import { ReplayView } from './ReplayView';
 import type { Report } from './types';
-
-/** 2 April 2012: growth is plain, and the policies have started to part. */
-const FIRST_STOP = 13;
 
 async function getReport(): Promise<Report> {
   const response = await fetch('./report.json');
@@ -22,54 +20,63 @@ export function App() {
   useEffect(() => {
     getReport().then(setReport, (error: Error) => setProblem(error.message));
   }, []);
-  if (problem) return <p className="notice">{problem}</p>;
-  if (!report) return <p className="notice">Loading the year</p>;
-  return <Ride report={report} />;
-}
 
-function Ride({ report }: { report: Report }) {
-  const [at, setAt] = useState(FIRST_STOP);
-  const { replay } = report;
-  const { never, monthly, alarm, level } = replay.errors;
+  const whenReady = (content: (report: Report) => ReactNode) =>
+    report ? (
+      content(report)
+    ) : (
+      <p className={problem ? 'note bad' : 'note'} role="status">
+        {problem || 'Loading the saved results'}
+      </p>
+    );
+
   return (
     <>
-      <header>
-        <h1>How do you keep a forecast from going stale?</h1>
-        <div>
-          <p>
-            In 2012 the bike sharing scheme in Washington, D.C. grew fast. A model trained on 2011 knew nothing of that.
-            This replays the year week by week with real rental records, as if live, and compares ways to keep up.
-          </p>
-          <p>
-            Left alone, the model&rsquo;s misses added up to {percent(never[0])} of rentals. Retraining on a calendar (
-            {percent(monthly[0])}), retraining on an alarm ({percent(alarm[0])}) and simply correcting the total (
-            {percent(level[0])}) all kept up about equally well.
-          </p>
-        </div>
-      </header>
-      <main>
-        <section>
-          <h2>Ride through 2012</h2>
-          <p>Drag the bicycle, or use the arrow keys, to choose a week.</p>
-          <Road replay={replay} at={at} ride={setAt} />
-          <Key />
-          <Docks replay={replay} at={at} />
-        </section>
-        <Year report={report} />
-        <AlarmTest report={report} />
-        <Machine report={report} />
-      </main>
-      <footer>
-        <p>
-          © 2026 Mohammed Aflah. Questions: <a href="mailto:support@aflah.xyz">support@aflah.xyz</a>.{' '}
-          <a href="https://github.com/Mohd-Aflah/mlops-pipeline">Code on GitHub</a>.
-        </p>
-        <p>
-          Data: <a href="https://doi.org/10.24432/C5W894">Bike Sharing</a> by Hadi Fanaee-T, UCI Machine Learning
-          Repository, CC BY 4.0, from Capital Bikeshare records. Units were changed and faulty humidity readings
-          removed.
-        </p>
-      </footer>
+      <section data-view="replay">
+        <Head title="Replay of 2012">
+          A model trained on 2011 forecasts bike rentals in Washington, D.C. In 2012 demand grew fast. Go through the
+          year week by week and see how each way of keeping the model current would have done.
+        </Head>
+        {whenReady((report) => (
+          <ReplayView replay={report.replay} />
+        ))}
+      </section>
+      <section data-view="policies">
+        <Head title="Policies compared">
+          Six ways to keep a forecast current, measured on the same 52 weeks. Left alone, the model went stale.
+          Retraining on a calendar, retraining on an alarm and correcting the total kept up about equally well.
+        </Head>
+        {whenReady((report) => (
+          <Policies report={report} />
+        ))}
+      </section>
+      <section data-view="alarm">
+        <Head title="Alarm test">
+          How often the alarm rings when nothing is wrong, and how long it takes when something is.
+        </Head>
+        {whenReady((report) => (
+          <AlarmTest report={report} />
+        ))}
+      </section>
+      <section data-view="registry">
+        <Head title="Model registry">
+          Every version is kept with a card that says where it came from. A new one goes live only when it beats the
+          live one on a week neither has seen.
+        </Head>
+        {whenReady((report) => (
+          <Registry replay={report.replay} />
+        ))}
+      </section>
+      <section data-view="pipeline">
+        <Head title="Pipeline">What runs each Monday, what the data checks found, and how fast the service is.</Head>
+        {whenReady((report) => (
+          <Pipeline report={report} />
+        ))}
+      </section>
+      <p className="quiet small source">
+        Data: <a href="https://doi.org/10.24432/C5W894">Bike Sharing</a> by Hadi Fanaee-T, UCI Machine Learning
+        Repository, CC BY 4.0, from Capital Bikeshare records. Units were changed and faulty humidity readings removed.
+      </p>
     </>
   );
 }

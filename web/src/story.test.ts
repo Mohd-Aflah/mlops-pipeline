@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { caught, compare, errorSoFar, gap, moment, percent, retrainings } from './story';
+import { caught, compare, decisions, errorSoFar, gap, goLive, moment, percent, retrainings } from './story';
 import type { Injected, Replay, Run } from './types';
 
 const WEEKS = ['2012-01-02', '2012-01-09', '2012-01-16', '2012-01-23'];
@@ -41,17 +41,17 @@ const replay = {
 
 test('a refused and a promoted version both show on their Monday', () => {
   expect(moment(replay, 'alarm', 1)).toMatchObject({
-    light: 'tried',
+    state: 'tried',
     version: 1,
     words: 'Alarm: rentals 19% above forecast. Version 2 was refused. Test error 24% against 22%.',
   });
   expect(moment(replay, 'alarm', 2).words).toContain('Version 3 went live');
 });
 
-test('an ignored alarm is red, and a week without news is quiet', () => {
-  expect(moment(replay, 'never', 3)).toMatchObject({ light: 'alarm' });
-  expect(moment(replay, 'never', 2)).toMatchObject({ light: 'quiet', words: 'No alarm.' });
-  expect(moment(replay, 'last_week', 2)).toMatchObject({ light: 'none', version: undefined });
+test('an ignored alarm shows as an alarm, and a week without news is quiet', () => {
+  expect(moment(replay, 'never', 3)).toMatchObject({ state: 'alarm' });
+  expect(moment(replay, 'never', 2)).toMatchObject({ state: 'quiet', words: 'No alarm.' });
+  expect(moment(replay, 'last_week', 2)).toMatchObject({ state: 'none', version: undefined });
 });
 
 test('error so far weighs each week by its rentals', () => {
@@ -82,4 +82,34 @@ test('a range is left out when every start was caught', () => {
 
 test('percent rounds', () => {
   expect(percent(0.3279, 1)).toBe('32.8%');
+});
+
+test('the registry log is read into one decision for each version', () => {
+  expect(decisions(alarm)).toEqual([
+    { version: 1, week: WEEKS[0], promoted: true, cause: 'First version', weeksLive: 2 },
+    {
+      version: 2,
+      week: WEEKS[1],
+      promoted: false,
+      cause: 'Alarm: rentals 19% above forecast',
+      test: { own: '24%', live: '22%' },
+      weeksLive: 0,
+    },
+    {
+      version: 3,
+      week: WEEKS[2],
+      promoted: true,
+      cause: 'Alarm: rentals 20% above forecast',
+      test: { own: '16%', live: '19%' },
+      weeksLive: 2,
+    },
+  ]);
+});
+
+test('a version starts in the week it replaces another', () => {
+  expect(goLive(alarm)).toEqual([
+    { week: 0, version: 1 },
+    { week: 2, version: 3 },
+  ]);
+  expect(goLive({ error: [], predicted: [] })).toEqual([]);
 });

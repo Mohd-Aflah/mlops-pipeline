@@ -15,6 +15,8 @@
 | `bikeops/api.py`, `bikeops/speed.py`, `bikeops/cli.py` | The service, its timing and the command line |
 | `Dockerfile`, `container-test.sh` | The image, and the test that tries to break it |
 | `results/` | Measured results, written by the Measure workflow |
+| `web/` | The page, which shows the saved results |
+| `site/` | The menu, the page settings and the builder of the documentation pages |
 
 ## Data
 

@@ -2,9 +2,13 @@
 
 The full life of a production model, on two years of real bike rentals: checked data, repeatable training, a registry with promotion rules, a service in a container, an alarm for stale models, retraining and rollback. The year 2012 is replayed week by week to measure which of these steps were worth it.
 
-![MLOps Pipeline screenshot](docs/screenshot.png)
+![The year 2012 week by week, with the live version and the alarms](docs/pictures/replay.png)
 
-**Live demo:** https://mlops.aflah.xyz/
+**Live:** https://mlops.aflah.xyz/ · **Documentation:** https://mlops.aflah.xyz/documentation/
+
+| Six policies compared, dark theme | Every version with its test and decision | Documentation in the site |
+|---|---|---|
+| ![Six policies compared, dark theme](docs/pictures/policies-dark.png) | ![Every version with its test and decision](docs/pictures/registry.png) | ![Documentation in the site](docs/pictures/documentation.png) |
 
 ## Features
 
@@ -89,13 +93,13 @@ GitHub also builds the container on every push, starts it, and gives it a damage
 
 ## How it works
 
+![Architecture of MLOps Pipeline](docs/architecture.svg)
+
 1. The records are downloaded, checked against a known hash, and tested for gaps, repeats and impossible values.
 2. Each Monday, the live version's finished weeks are scored. The alarm rings when the total or the misses pass limits chosen on 2011.
 3. A new version is trained on all but the newest week and tested on that week against the live one.
 4. If it wins by at least 2%, the registry points to it. The service sees the change, checks the file's hash and switches.
 5. The replay runs these same steps through 2012 for each policy, and compares them on the same weeks.
-
-More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 
 ## Limits
 
@@ -108,11 +112,25 @@ More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 - The service has no login and was timed on one machine for a few seconds. It has not run in production
 - Nothing starts the weekly job by itself. The data ends in 2012, so there is nothing new to fetch
 
+## Documentation
+
+| Page | What it answers |
+|---|---|
+| [Overview](https://mlops.aflah.xyz/documentation/overview/) | What the pipeline does and how one week passes through it. |
+| [Run it](https://mlops.aflah.xyz/documentation/run/) | Train the first version, start the forecast service and roll a version back. |
+| [Data and model](https://mlops.aflah.xyz/documentation/data/) | Where the records come from, how they are checked, and how the forecast is made. |
+| [Registry and alarm](https://mlops.aflah.xyz/documentation/registry/) | When a new version goes live, how to go back, and what makes the alarm ring. |
+| [Results](https://mlops.aflah.xyz/documentation/results/) | Every policy over 52 weeks, the alarm test and the speed of the service. |
+| [Code and tests](https://mlops.aflah.xyz/documentation/code/) | Where everything is and how to test it. |
+| [Limits and licence](https://mlops.aflah.xyz/documentation/limits/) | What the results do not show, and whose data and work is used. |
+
+The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
+
 ## Credits
 
+- Typeface [Public Sans](https://github.com/uswds/public-sans), SIL Open Font Licence, and icons from [Phosphor](https://phosphoricons.com), MIT
 - [Bike Sharing](https://doi.org/10.24432/C5W894) by Hadi Fanaee-T, UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), from Capital Bikeshare records. Changed as described in the documentation. Introduced in Fanaee-T and Gama, [Event labeling combining ensemble detectors and background knowledge](https://doi.org/10.1007/s13748-013-0040-3), 2013
 - [NumPy](https://numpy.org), [pandas](https://pandas.pydata.org), [FastAPI](https://fastapi.tiangolo.com), [Prometheus client](https://github.com/prometheus/client_python) and [React](https://react.dev)
-- Typeface: Overpass, SIL Open Font Licence
 
 ## Support
 

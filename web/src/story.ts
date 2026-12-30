@@ -1,4 +1,4 @@
-/** What happened in each lane, week by week. Copyright (c) 2026 Mohammed Aflah. MIT Licence. */
+/** What happened under each policy, week by week. Copyright (c) 2026 Mohammed Aflah. MIT Licence. */
 import type { Compared, Injected, Lane, LogEntry, Policy, Ranged, Replay, Run } from './types';
 
 export const NAMES: Record<Policy, string> = {
@@ -21,14 +21,14 @@ export const day = (iso: string, year = true) =>
   });
 export const range = ([, low, high]: Ranged, digits = 1) => `${percent(low, digits)} to ${percent(high, digits)}`;
 
-/** The light on a dock: green for quiet, red for an alarm, yellow when a new version was tried that Monday. */
-export type Light = 'quiet' | 'alarm' | 'tried' | 'none';
+/** How a Monday went: no alarm, an alarm that nobody acted on, a new version tried, or no model to watch. */
+export type State = 'quiet' | 'alarm' | 'tried' | 'none';
 
 export interface Moment {
   error: number;
   soFar: number;
   version?: number;
-  light: Light;
+  state: State;
   words: string;
 }
 
@@ -45,18 +45,18 @@ export function moment(replay: Replay, lane: Lane, at: number): Moment {
   const run = replay.runs[lane];
   const week = replay.weeks[at];
   const shown = { error: run.error[at], soFar: errorSoFar(run, replay.rentals, at), version: run.versions?.[at] };
-  if (lane === 'last_week') return { ...shown, light: 'none', words: 'No model, so nothing to watch.' };
+  if (lane === 'last_week') return { ...shown, state: 'none', words: 'No model, so nothing to watch.' };
   const entry = entryAt(run, week);
   const alarm = run.alarms?.find((ring) => ring.week === week);
-  if (entry && at === 0) return { ...shown, light: 'quiet', words: 'The first version goes live.' };
+  if (entry && at === 0) return { ...shown, state: 'quiet', words: 'The first version goes live.' };
   const ring = alarm ? `Alarm: ${alarm.cause}. ` : '';
   if (entry) {
     const [, test] = /error (.+)$/.exec(entry.why) ?? [];
     const end = entry.action === 'promoted' ? 'went live' : 'was refused';
-    return { ...shown, light: 'tried', words: `${ring}Version ${entry.version} ${end}. Test error ${test}.` };
+    return { ...shown, state: 'tried', words: `${ring}Version ${entry.version} ${end}. Test error ${test}.` };
   }
-  if (alarm) return { ...shown, light: 'alarm', words: `${ring}Nobody acts on it.` };
-  return { ...shown, light: 'quiet', words: 'No alarm.' };
+  if (alarm) return { ...shown, state: 'alarm', words: `${ring}Nobody acts on it.` };
+  return { ...shown, state: 'quiet', words: 'No alarm.' };
 }
 
 /** The gap between two policies, whichever way round it was saved. */
@@ -90,3 +90,37 @@ export function retrainings(run: Run): { tried: number; live: number } {
   const later = (run.log ?? []).slice(1);
   return { tried: later.length, live: later.filter((entry) => entry.action === 'promoted').length };
 }
+
+/** The weeks in which a different version than the week before was live. */
+export function goLive(run: Run): { week: number; version: number }[] {
+  const versions = run.versions ?? [];
+  return versions.flatMap((version, week) => (versions[week - 1] === version ? [] : [{ week, version }]));
+}
+
+export interface Decision {
+  version: number;
+  week: string;
+  promoted: boolean;
+  /** Why it was trained. */
+  cause: string;
+  /** Its error on the test week, and that of the version that was live then. */
+  test?: { own: string; live: string };
+  weeksLive: number;
+}
+
+/** Every version a policy trained, with what the registry's log says about it. */
+export function decisions(run: Run): Decision[] {
+  return (run.log ?? []).map(({ version, week, action, why }) => {
+    const [, cause, own, live] = /^(.*), error (\S+) against (\S+)$/.exec(why) ?? [];
+    return {
+      version,
+      week,
+      promoted: action === 'promoted',
+      cause: sentence(cause ?? why),
+      ...(own && { test: { own, live } }),
+      weeksLive: (run.versions ?? []).filter((serving) => serving === version).length,
+    };
+  });
+}
+
+const sentence = (text: string) => text[0].toUpperCase() + text.slice(1);
