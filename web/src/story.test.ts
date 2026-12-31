@@ -1,6 +1,19 @@
 import { expect, test } from 'vitest';
-import { caught, compare, decisions, errorSoFar, gap, goLive, moment, percent, retrainings } from './story';
-import type { Injected, Replay, Run } from './types';
+import {
+  caught,
+  compare,
+  count,
+  day,
+  decisions,
+  errorSoFar,
+  gap,
+  goLive,
+  moment,
+  percent,
+  range,
+  retrainings,
+} from './story';
+import type { Compared, Injected, Replay, Run } from './types';
 
 const WEEKS = ['2012-01-02', '2012-01-09', '2012-01-16', '2012-01-23'];
 const quiet: Run = { error: [0.1, 0.2, 0.3, 0.4], predicted: [], versions: [1, 1, 1, 1], alarms: [], log: [] };
@@ -112,4 +125,46 @@ test('a version starts in the week it replaces another', () => {
     { week: 2, version: 3 },
   ]);
   expect(goLive({ error: [], predicted: [] })).toEqual([]);
+});
+
+test('the first Monday says that the first version goes live', () => {
+  expect(moment(replay, 'alarm', 0)).toMatchObject({
+    state: 'quiet',
+    version: 1,
+    error: 0.1,
+    soFar: 0.1,
+    words: 'The first version goes live.',
+  });
+});
+
+test('a version that went live untested has no test to show', () => {
+  const untested: Run = {
+    ...quiet,
+    versions: [1, 1, 2, 2],
+    log: [
+      { week: WEEKS[0], action: 'promoted', version: 1, why: 'first version, not tested' },
+      { week: WEEKS[2], action: 'promoted', version: 2, why: 'scheduled, not tested' },
+    ],
+  };
+  expect(decisions(untested)[1]).toEqual({
+    version: 2,
+    week: WEEKS[2],
+    promoted: true,
+    cause: 'Scheduled, not tested',
+    weeksLive: 2,
+  });
+});
+
+test('a very small difference is not rounded to nothing', () => {
+  const tiny = { gaps: [{ first: 'monthly', second: 'alarm', gap: [0.0003, 0.0001, 0.0006] }] } as unknown as Compared;
+  expect(compare(tiny, 'monthly', 'alarm')).toBe('0.03 points higher (0.01 to 0.1)');
+  expect(compare(tiny, 'alarm', 'monthly')).toBe('0.03 points lower (0.01 to 0.1)');
+});
+
+test('dates, counts and ranges are written for people', () => {
+  expect(day('2012-01-02')).toBe('2 January 2012');
+  expect(day('2012-12-24', false)).toBe('24 December');
+  expect(count(2044553)).toBe('2,044,553');
+  expect(range([0.328, 0.29612, 0.35649])).toBe('29.6% to 35.6%');
+  expect(range([0.89189, 0.78378, 0.97297], 0)).toBe('78% to 97%');
 });

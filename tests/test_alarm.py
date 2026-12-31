@@ -1,4 +1,5 @@
 import numpy as np
+import pandas as pd
 import pytest
 
 from bikeops import study
@@ -78,3 +79,32 @@ def test_weeks_are_drawn_in_runs():
     assert drawn.shape == (50, 52)
     runs = drawn.reshape(50, 13, 4)
     assert (np.diff(runs, axis=2) % 52 == 1).all()
+
+
+def test_a_value_on_the_limit_does_not_ring():
+    week = WeekScore(1, 125, 100, 50)
+    assert Alarm(1, level=0.25, error=0.4).cause([week]) is None
+    assert Alarm(1, level=0.24, error=0.4).cause([week]) == "rentals 25% above forecast"
+    assert Alarm(1, level=0.25, error=0.39).cause([week]) == "misses at 40% of rentals"
+    assert Alarm(1, level=0.24, error=0.39).cause([week]) == "rentals 25% above forecast"
+
+
+def test_the_weeks_are_judged_together_not_one_by_one():
+    low, high = WeekScore(1, 80, 100, 20), WeekScore(2, 120, 100, 20)
+    assert ALARM.cause([low, high]) is None
+    assert Alarm(1, 0.1, 0.3).cause([low, high]) == "rentals 20% above forecast"
+
+
+def test_input_shift_is_the_largest_score_of_the_three_inputs():
+    spread = pd.DataFrame({name: np.arange(100.0) for name in ("temp_c", "humidity", "wind_kmh")})
+    ends = np.repeat([0.0, 99.0], 50)
+    # A tenth of the old hours lie in each of ten parts. Half of the new ones lie in the first and half in the last.
+    by_hand = 2 * 0.4 * np.log(0.5001 / 0.1001) + 8 * 0.1 * np.log(0.1001 / 0.0001)
+    assert input_shift(spread, spread.assign(wind_kmh=ends)) == pytest.approx(by_hand)
+    assert input_shift(spread, spread.assign(wind_kmh=ends, temp_c=ends)) == pytest.approx(by_hand)
+
+
+def test_input_shift_leaves_out_missing_humidity():
+    spread = pd.DataFrame({name: np.arange(100.0) for name in ("temp_c", "humidity", "wind_kmh")})
+    holes = spread.assign(humidity=spread["humidity"].where(spread.index % 2 == 0))
+    assert input_shift(spread, holes) < 0.01

@@ -1,10 +1,11 @@
 import time
 
+import pandas as pd
 import pytest
 from conftest import grow
 from fastapi.testclient import TestClient
 
-from bikeops.api import create_app
+from bikeops.api import Hour, as_table, create_app, outside
 from bikeops.data import weeks_between
 from bikeops.pipeline import run_week
 from bikeops.registry import BadModel, Registry
@@ -134,3 +135,49 @@ def test_growth_reaches_the_service(table, plan, tmp_path):
             run_week(registry, busy, week, plan, ON_ALARM)
         assert soon(lambda: client.get("/health").json()["version"] > 1)
         assert client.post("/predict", json=GOOD).json()["rentals"] > before * 1.2
+
+
+CARD = {
+    "trained_from": "2011-01-03 00:00:00",
+    "trained_through": "2011-05-08 23:00:00",
+    "seen": {"temp_c": [2.0, 29.3], "humidity": [30.0, 90.0], "wind_kmh": [0.0, 26.8]},
+}
+
+
+def hour(**changed) -> Hour:
+    return Hour(**GOOD | changed)
+
+
+def test_a_version_answers_from_its_first_hour_to_thirteen_weeks_after_its_last():
+    assert outside(hour(at="2011-01-03T00:00"), CARD) == []
+    assert outside(hour(at="2011-08-07T23:00"), CARD) == []
+    late = ["This version answers for 2011-01-03 to 2011-08-07"]
+    assert outside(hour(at="2011-08-08T00:00"), CARD) == outside(hour(at="2011-01-02T23:00"), CARD) == late
+
+
+def test_weather_on_the_edge_of_what_was_seen_is_answered():
+    assert outside(hour(temp_c=29.3, humidity=30, wind_kmh=0), CARD) == []
+    assert outside(hour(temp_c=2, humidity=90, wind_kmh=26.8), CARD) == []
+    assert outside(hour(temp_c=29.4, humidity=29.9, wind_kmh=26.9), CARD) == [
+        "Temperature was between 2 and 29.3 in training",
+        "Humidity was between 30 and 90 in training",
+        "Wind was between 0 and 26.8 in training",
+    ]
+
+
+def test_every_problem_with_a_question_is_named_at_once():
+    found = outside(hour(at="2011-05-16T08:00+02:00", temp_c=40), CARD)
+    assert len(found) == 2 and "without a time zone" in found[0] and "Temperature" in found[1]
+
+
+def test_a_question_reaches_the_model_in_the_words_of_the_data():
+    asked = as_table(hour(weather="heavy rain or snow", holiday=True))
+    assert asked.iloc[0].to_dict() == {
+        "at": pd.Timestamp("2011-05-16 08:00"),
+        "temp_c": 15,
+        "humidity": 60,
+        "wind_kmh": 10,
+        "weather": 4,
+        "holiday": 1,
+    }
+    assert as_table(hour())[["weather", "holiday"]].iloc[0].tolist() == [1, 0]
