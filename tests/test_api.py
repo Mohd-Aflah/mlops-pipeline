@@ -94,6 +94,17 @@ def test_a_bad_file_leaves_the_old_version_serving(client, registry, table, plan
     assert "bikeops_model_load_failures_total" in metrics
 
 
+@pytest.mark.parametrize("named", ['"x"', "[2]"])
+def test_a_pointer_that_names_no_number_does_not_end_the_watch(client, registry, table, plan, named):
+    good = registry.pointer.read_text()
+    registry.pointer.write_text(f'{{"line": [{named}], "log": []}}')
+    assert soon(lambda: client.get("/health").json()["problem"])
+    registry.pointer.write_text(good)
+    second(registry, table, plan)
+    assert soon(lambda: client.get("/health").json()["version"] == 2)
+    assert client.get("/health").json()["problem"] is None
+
+
 def test_the_service_will_not_start_without_a_good_model(registry):
     (registry.folder / "versions/0001/model.json").write_bytes(b"{}")
     with pytest.raises(BadModel, match="does not match"):

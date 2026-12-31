@@ -74,7 +74,8 @@ class Serving:
         self._show(self.version.number)
 
     def _show(self, wanted: int | None) -> None:
-        self.meters.wanted.set(wanted or 0)
+        # A damaged pointer can name anything. Only a number can be shown, and an error here would end the watch.
+        self.meters.wanted.set(wanted if isinstance(wanted, int | float) else 0)
         self.meters.version.set(self.version.number)
 
     def refresh(self) -> None:
