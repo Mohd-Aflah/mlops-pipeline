@@ -1,21 +1,21 @@
 {
-  "processor": "AMD EPYC 9V74 80-Core Processor",
+  "processor": "AMD EPYC 7763 64-Core Processor",
   "results": [
     {
       "callers": 1,
       "requests": 2000,
-      "per_second": 547,
-      "p50_ms": 1.75,
-      "p95_ms": 2.14,
-      "p99_ms": 2.59
+      "per_second": 406,
+      "p50_ms": 2.41,
+      "p95_ms": 2.56,
+      "p99_ms": 2.97
     },
     {
       "callers": 8,
       "requests": 2000,
-      "per_second": 499,
-      "p50_ms": 15.9,
-      "p95_ms": 19.86,
-      "p99_ms": 22.92
+      "per_second": 374,
+      "p50_ms": 21.33,
+      "p95_ms": 26.55,
+      "p99_ms": 28.97
     }
   ],
   "image_bytes": 289367552
